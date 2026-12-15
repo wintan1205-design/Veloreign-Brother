@@ -1,0 +1,42 @@
+---
+layout: base.njk
+title: Kegiatan
+permalink: /kegiatan/
+---
+{% set akan = kegiatan.kegiatan | akanDatang %}
+{% set lewat = kegiatan.kegiatan | sudahLewat %}
+<section class="bagian">
+  <div class="label tengah">Agenda Mendatang</div>
+  <h2 class="judul-halaman">Kegiatan</h2>
+  {% if akan.length %}
+  <div class="grid-tiket">
+    {% for k in akan %}
+    <div class="agenda">
+      {% include "tiket.njk" %}
+      <p>{{ k.ringkasan }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="pengantar">Belum ada agenda baru. Pantau terus, atau tanya admin soal kopdar terdekat.</p>
+  {% endif %}
+</section>
+
+<section class="bagian">
+  <h2 class="judul-bagian">Laporan dari Jalan</h2>
+  <div class="daftar-laporan">
+    {% for k in lewat %}
+    <article class="laporan">
+      <div class="laporan-foto">{% set src = k.foto %}{% set label = k.judul %}{% include "foto.njk" %}</div>
+      <div>
+        <div class="label">{{ k.kategori }} · {{ k.tanggal | tanggalPanjang }}</div>
+        <h3 class="judul-kecil">{{ k.judul }}</h3>
+        {% if k.lokasi %}<p class="keterangan">{{ k.lokasi }}</p>{% endif %}
+        <p>{{ k.ringkasan }}</p>
+      </div>
+    </article>
+    {% else %}
+    <p>Belum ada laporan kegiatan.</p>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+{
+  "judul": "Dicari: Saudara Baru",
+  "isi": "Punya motor, punya niat, mau jalan bareng? Hubungi admin, kenalan dulu, lalu ikut kopdar terdekat.",
+  "syarat": [
+    "Punya motor dan SIM C yang masih berlaku.",
+    "Siap menjaga keselamatan dan nama baik komunitas.",
+    "Ikut kopdar minimal satu kali sebelum resmi bergabung.",
+    "[Tambah atau ubah syarat sesuai aturan komunitas.]"
+  ],
+  "langkah": [
+    { "judul": "Chat admin", "isi": "Kenalan lewat WhatsApp: nama, kota, dan motor yang dipakai." },
+    { "judul": "Ikut kopdar", "isi": "Datang ke kopdar terdekat, ngobrol dan kenalan dengan saudara lain." },
+    { "judul": "Resmi gabung", "isi": "Setelah cocok, kamu resmi jadi bagian dari Veloreign Brother." }
+  ]
+}

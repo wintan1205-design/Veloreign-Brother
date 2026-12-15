@@ -1,0 +1,20 @@
+{
+  "ringkas": "Komunitas motor yang percaya jalan paling jauh terasa dekat kalau ditempuh bareng saudara. Semua merek, semua kota, satu bendera.",
+  "sejarah": [
+    "Veloreign Brother lahir dari beberapa pengendara yang sering bertemu di jalan yang sama. Dari kopi di pinggir jalan, obrolan berlanjut ke garasi, lalu ke touring pertama. (Ganti paragraf ini dengan sejarah singkat komunitas.)",
+    "[Ceritakan kapan dan di mana komunitas resmi berdiri, siapa saja pendirinya, dan kenapa namanya Veloreign Brother.]",
+    "[Ceritakan perjalanan sampai hari ini: touring yang paling berkesan, kegiatan sosial, dan apa yang membuat anggota betah.]"
+  ],
+  "visi": "Jadi rumah bagi pengendara yang menjunjung keselamatan, kesetiaan dan nama baik di jalan.",
+  "misi": [
+    "Mengadakan touring yang terencana dan aman.",
+    "Menjaga silaturahmi lewat kopdar rutin.",
+    "Menggelar bakti sosial setiap tahun.",
+    "Saling bantu saat ada saudara yang kesusahan."
+  ],
+  "nilai": [
+    { "judul": "Keselamatan", "isi": "Helm, jaket, surat lengkap. Pulang dengan selamat lebih penting dari sampai duluan." },
+    { "judul": "Kesetiaan", "isi": "Saudara di jalan, saudara juga di luar jalan." },
+    { "judul": "Nama Baik", "isi": "Tertib berlalu lintas dan sopan di mana pun kami singgah." }
+  ]
+}

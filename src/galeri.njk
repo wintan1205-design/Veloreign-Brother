@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Galeri
+permalink: /galeri/
+---
+<section class="bagian">
+  <div class="label tengah">Arsip Foto</div>
+  <h2 class="judul-halaman">Galeri</h2>
+  <div class="filter" role="group" aria-label="Saring foto">
+    <button type="button" class="filter-tombol" aria-pressed="true" data-filter="semua">Semua</button>
+    {% for kat in galeri.foto | unik("kategori") %}
+    <button type="button" class="filter-tombol" aria-pressed="false" data-filter="{{ kat }}">{{ kat }}</button>
+    {% endfor %}
+  </div>
+  {% set daftar = galeri.foto %}
+  {% include "galeri-grid.njk" %}
+</section>

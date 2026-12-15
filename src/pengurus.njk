@@ -1,0 +1,13 @@
+---
+layout: base.njk
+title: Pengurus
+permalink: /pengurus/
+---
+<section class="bagian">
+  <div class="label tengah">Susunan Redaksi Jalanan</div>
+  <h2 class="judul-halaman">Para Pengurus</h2>
+  <p class="pengantar">Mereka yang memegang kemudi organisasi: mengatur jadwal, menjaga kas, dan memastikan setiap saudara pulang dengan selamat.</p>
+  <div class="grid-pengurus">
+    {% for p in pengurus.pengurus %}{% include "kartu-pengurus.njk" %}{% endfor %}
+  </div>
+</section>

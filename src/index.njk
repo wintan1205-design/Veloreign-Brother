@@ -1,0 +1,74 @@
+---
+layout: base.njk
+deskripsi: Website resmi komunitas motor Veloreign Brother.
+---
+{% set akan = kegiatan.kegiatan | akanDatang %}
+{% set utama = (akan | selectattr("unggulan") | first) or (akan | first) %}
+
+<section class="hero">
+  <div>
+    {% if beranda.foto_utama %}
+    <img class="foto foto-hero" src="{{ beranda.foto_utama }}" alt="{{ beranda.judul }}">
+    {% else %}
+    {% include "motor.njk" %}
+    {% endif %}
+    <p class="keterangan">{{ beranda.keterangan_foto }}</p>
+  </div>
+  <div class="hero-teks">
+    <div class="label">{{ beranda.label }}</div>
+    <h2 class="judul-berita">{{ beranda.judul }}</h2>
+    <p class="huruf-awal">{{ beranda.isi }}</p>
+    <a class="tombol-garis" href="/tentang/">{{ beranda.tombol }}</a>
+    {% if utama %}{% set k = utama %}{% include "tiket.njk" %}{% endif %}
+  </div>
+</section>
+
+<section class="tiga-kolom">
+  <div>
+    <h3 class="judul-kolom">Tentang Kami</h3>
+    <p>{{ tentang.ringkas }}</p>
+  </div>
+  <div>
+    <h3 class="judul-kolom">Visi</h3>
+    <p>{{ tentang.visi }}</p>
+  </div>
+  <div>
+    <h3 class="judul-kolom">Misi</h3>
+    <ul class="daftar-misi">{% for m in tentang.misi %}<li>{{ m }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="bagian">
+  <h2 class="judul-bagian">Para Pengurus</h2>
+  <div class="grid-pengurus">
+    {% for p in pengurus.pengurus | ambil(4) %}{% include "kartu-pengurus.njk" %}{% endfor %}
+  </div>
+  <p class="tengah"><a class="tombol-garis" href="/pengurus/">Lihat semua pengurus</a></p>
+</section>
+
+<section class="bagian">
+  <div class="judul-baris">
+    <h2 class="judul-bagian">Agenda &amp; Kabar Jalanan</h2>
+    <a class="label tautan" href="/kegiatan/">Semua kegiatan →</a>
+  </div>
+  <div class="kolom-berita">
+    {% for k in akan | sambung(kegiatan.kegiatan | sudahLewat) | ambil(3) %}
+    <article>
+      <div class="label">{{ k.kategori }} · {{ k.tanggal | tanggal }}</div>
+      <h3 class="judul-kecil">{{ k.judul }}</h3>
+      <p>{{ k.ringkasan }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bagian">
+  <div class="judul-baris">
+    <h2 class="judul-bagian">Arsip Foto Kegiatan</h2>
+    <a class="label tautan" href="/galeri/">Buka galeri →</a>
+  </div>
+  {% set daftar = galeri.foto | ambil(5) %}
+  {% include "galeri-grid.njk" %}
+</section>
+
+{% include "iklan-gabung.njk" %}

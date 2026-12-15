@@ -1,0 +1,13 @@
+<header class="masthead">
+  {% if site.logo %}<img class="masthead-logo" src="{{ site.logo }}" alt="Logo {{ site.nama }}">{% endif %}
+  {% if page.url == "/" %}
+  <h1 class="masthead-judul">{{ site.nama }}</h1>
+  {% else %}
+  <a class="masthead-judul masthead-kecil" href="/">{{ site.nama }}</a>
+  {% endif %}
+  <div class="masthead-baris">
+    <span>{{ site.kota }}</span>
+    <span class="masthead-slogan">{{ site.slogan }}</span>
+    <span data-hari-ini>{{ "" | hariIni }}</span>
+  </div>
+</header>

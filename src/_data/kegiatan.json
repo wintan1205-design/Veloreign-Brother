@@ -1,0 +1,44 @@
+{
+  "kegiatan": [
+    {
+      "judul": "Touring Anniversary (contoh)",
+      "tanggal": "2026-12-27",
+      "jam": "06.00",
+      "lokasi": "Kumpul di basecamp, tujuan Dieng",
+      "kategori": "Touring",
+      "ringkasan": "Touring bersama merayakan hari jadi komunitas. Ganti dengan detail kegiatan yang sebenarnya.",
+      "foto": "",
+      "unggulan": true
+    },
+    {
+      "judul": "Kopdar Akhir Tahun (contoh)",
+      "tanggal": "2027-01-09",
+      "jam": "20.00",
+      "lokasi": "Basecamp",
+      "kategori": "Kopdar",
+      "ringkasan": "Kumpul santai, evaluasi setahun, dan rencana touring tahun depan.",
+      "foto": "",
+      "unggulan": false
+    },
+    {
+      "judul": "Bakti Sosial (contoh)",
+      "tanggal": "2026-11-15",
+      "jam": "08.00",
+      "lokasi": "Panti asuhan setempat",
+      "kategori": "Baksos",
+      "ringkasan": "Berbagi sembako dan bersih-bersih bareng. Ganti dengan laporan kegiatan yang sebenarnya.",
+      "foto": "",
+      "unggulan": false
+    },
+    {
+      "judul": "Touring Pantai Selatan (contoh)",
+      "tanggal": "2026-09-20",
+      "jam": "05.30",
+      "lokasi": "Pantai selatan",
+      "kategori": "Touring",
+      "ringkasan": "Perjalanan pagi menyusuri jalur pantai. Ganti dengan cerita touring yang sebenarnya.",
+      "foto": "",
+      "unggulan": false
+    }
+  ]
+}

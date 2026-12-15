@@ -1,0 +1,20 @@
+{
+  "nama": "Veloreign Brother",
+  "kota": "Kota Anda",
+  "berdiri": "20XX",
+  "edisi": "No. 1",
+  "slogan": "Kabar, cerita & jalan bersama para saudara",
+  "kutipan": "Jalan boleh beda arah, pulangnya tetap ke rumah yang sama.",
+  "logo": "",
+  "whatsapp": "6280000000000",
+  "nama_admin": "Admin Veloreign",
+  "pesan_whatsapp": "Halo admin Veloreign Brother, saya mau kenalan dan ikut gabung.",
+  "alamat": "Alamat sekretariat / basecamp (isi nanti)",
+  "jadwal_kopdar": "Tiap Sabtu malam, pukul 20.00 (isi nanti)",
+  "email": "",
+  "sosmed": [
+    { "nama": "Instagram", "url": "https://instagram.com/" },
+    { "nama": "TikTok", "url": "https://tiktok.com/" },
+    { "nama": "YouTube", "url": "https://youtube.com/" }
+  ]
+}

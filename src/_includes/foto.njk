@@ -1,0 +1,6 @@
+{# Pemakaian: {% set src = ... %}{% set label = ... %}{% include "foto.njk" %} #}
+{% if src %}
+<img class="foto" src="{{ src }}" alt="{{ label }}" loading="lazy">
+{% else %}
+<div class="foto foto-kosong" role="img" aria-label="Tempat foto: {{ label }}"><span>{{ label }}</span></div>
+{% endif %}

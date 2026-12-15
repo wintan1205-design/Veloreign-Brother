@@ -1,0 +1,10 @@
+{
+  "pengurus": [
+    { "nama": "Nama Ketua", "jabatan": "Ketua Umum", "foto": "", "motor": "" },
+    { "nama": "Nama Wakil", "jabatan": "Wakil Ketua", "foto": "", "motor": "" },
+    { "nama": "Nama Sekretaris", "jabatan": "Sekretaris", "foto": "", "motor": "" },
+    { "nama": "Nama Bendahara", "jabatan": "Bendahara", "foto": "", "motor": "" },
+    { "nama": "Nama Road Captain", "jabatan": "Road Captain", "foto": "", "motor": "" },
+    { "nama": "Nama Humas", "jabatan": "Humas", "foto": "", "motor": "" }
+  ]
+}

@@ -1,0 +1,10 @@
+<footer class="footer">
+  <div>
+    <div class="footer-nama">{{ site.nama }}</div>
+    <div>{{ site.alamat }}</div>
+  </div>
+  <ul class="footer-sosmed">
+    {% for s in site.sosmed %}<li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.nama }}</a></li>{% endfor %}
+  </ul>
+  <div class="footer-kecil">Dicetak di jalanan sejak {{ site.berdiri }}.</div>
+</footer>

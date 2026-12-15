@@ -1,0 +1,15 @@
+{# butuh variabel: daftar (list foto) #}
+<div class="galeri-grid" data-galeri>
+  {% for f in daftar %}
+  <figure class="galeri-item{% if f.besar %} besar{% endif %}" data-kategori="{{ f.kategori }}">
+    {% if f.gambar %}
+    <button class="galeri-buka" type="button" data-src="{{ f.gambar }}" data-ket="{{ f.judul }}" aria-label="Perbesar foto {{ f.judul }}">
+      <img class="foto" src="{{ f.gambar }}" alt="{{ f.judul }}" loading="lazy">
+    </button>
+    {% else %}
+    <div class="foto foto-kosong" role="img" aria-label="Tempat foto: {{ f.judul }}"><span>{{ f.judul }}</span></div>
+    {% endif %}
+    <figcaption>{{ f.judul }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>

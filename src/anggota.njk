@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: Anggota
+permalink: /anggota/
+---
+<section class="bagian">
+  <div class="label tengah">Buku Daftar Saudara</div>
+  <h2 class="judul-halaman">Anggota</h2>
+  <p class="pengantar">Tercatat <strong>{{ anggota.anggota | length }}</strong> saudara dalam buku besar Veloreign Brother.</p>
+
+  <label class="cari">
+    <span class="label">Cari nama, motor, atau kota</span>
+    <input type="search" data-cari-anggota placeholder="Ketik di sini…">
+  </label>
+
+  <div class="grid-anggota" data-daftar-anggota>
+    {% for a in anggota.anggota %}
+    <article class="anggota" data-teks="{{ (a.nama + ' ' + a.motor + ' ' + a.asal) | lower }}">
+      <div class="anggota-foto">{% set src = a.foto %}{% set label = "Foto" %}{% include "foto.njk" %}</div>
+      <div>
+        <div class="anggota-no label">No. {{ loop.index | nomor }}</div>
+        <h3 class="anggota-nama">{{ a.nama }}</h3>
+        <div class="anggota-detail">{{ a.motor }} · {{ a.asal }}</div>
+        <div class="anggota-detail"><em>Bergabung {{ a.bergabung }}</em></div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="kosong" data-anggota-kosong hidden>Tidak ada saudara yang cocok dengan pencarian itu.</p>
+</section>
