@@ -36,6 +36,41 @@
     else { angka.textContent = "✓"; satuan.textContent = "selesai"; tiket.classList.add("lewat"); }
   });
 
+  // Hitung mundur real-time menuju anniversary (tiap tahun pada tanggal berdiri, 00:00 WIB)
+  function urutan(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function duaDigit(n) { return (n < 10 ? "0" : "") + n; }
+  document.querySelectorAll("[data-timer-anniversary]").forEach(function (timer) {
+    var p = timer.getAttribute("data-berdiri").split("-").map(Number);
+    var el = {
+      judul: timer.querySelector("[data-timer-judul]"), kotak: timer.querySelector("[data-timer-kotak]"),
+      selamat: timer.querySelector("[data-timer-selamat]"), hari: timer.querySelector("[data-hari]"),
+      jam: timer.querySelector("[data-jam]"), menit: timer.querySelector("[data-menit]"), detik: timer.querySelector("[data-detik]")
+    };
+    function waktuWIB(tahun) { return Date.UTC(tahun, p[1] - 1, p[2], -7); } // 00:00 WIB = 17:00 UTC hari sebelumnya
+    function detak() {
+      var kini = Date.now();
+      var tahun = p[0] + 1;
+      while (waktuWIB(tahun) <= kini) tahun++;
+      // Hari jadi sedang berlangsung (24 jam pertama): tampilkan ucapan
+      var lalu = tahun - 1;
+      if (lalu > p[0] && kini - waktuWIB(lalu) < 86400000) {
+        el.kotak.hidden = true; el.selamat.hidden = false;
+        el.judul.textContent = "Hari Ini " + urutan(lalu - p[0]) + " Anniversary";
+        el.selamat.textContent = "Selamat hari jadi ke-" + (lalu - p[0]) + ", Veloreign Brother!";
+        return;
+      }
+      el.kotak.hidden = false; el.selamat.hidden = true;
+      var sisa = Math.max(0, Math.floor((waktuWIB(tahun) - kini) / 1000));
+      el.judul.textContent = "Menuju " + urutan(tahun - p[0]) + " Anniversary • " + p[2] + " " + BULAN[p[1] - 1] + " " + tahun;
+      el.hari.textContent = Math.floor(sisa / 86400);
+      el.jam.textContent = duaDigit(Math.floor(sisa % 86400 / 3600));
+      el.menit.textContent = duaDigit(Math.floor(sisa % 3600 / 60));
+      el.detik.textContent = duaDigit(sisa % 60);
+    }
+    detak();
+    setInterval(detak, 1000);
+  });
+
   // Agenda terdekat: kalau tanggalnya sudah lewat, ganti dengan kartu pengumuman
   document.querySelectorAll("[data-agenda-terdekat]").forEach(function (blok) {
     var tiket = blok.querySelector("[data-tiket-utama]");
@@ -102,7 +137,7 @@
     var PILIH = [
       ".bingkai-isi > .bagian", ".bingkai-isi > .strip-identitas",
       ".strip-identitas > div", ".kolom-garis > *", ".grid-bingkai > *", ".nama-baris", ".kolom-cerita",
-      ".daftar-budaya > *", ".agenda-terdekat", ".info-kotak", ".tujuan li", ".fakta > div",
+      ".daftar-budaya > *", ".agenda-terdekat", ".timer-ann", ".info-kotak", ".tujuan li", ".fakta > div",
       ".pengurus", ".anggota", ".jenjang", ".galeri-item", ".agenda", ".sejarah > *", ".footer"
     ].join(",");
     var daftar = Array.prototype.slice.call(document.querySelectorAll(PILIH)).filter(function (el) {

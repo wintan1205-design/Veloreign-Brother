@@ -77,7 +77,10 @@ layout: base.njk
 <section class="bagian">
   <div class="rubrik-kepala"><span class="label">Agenda &amp; Budaya Klub</span><h2 class="judul-bagian">Kegiatan</h2></div>
   <div class="agenda-budaya">
-    {% include "agenda-terdekat.njk" %}
+    <div class="kolom-agenda">
+      {% include "timer-anniversary.njk" %}
+      {% include "agenda-terdekat.njk" %}
+    </div>
     <div class="daftar-budaya">
       {% for c in kegiatan.kategori %}
       <article class="budaya">

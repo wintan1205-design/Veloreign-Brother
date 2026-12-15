@@ -1,14 +1,29 @@
+{% set menuKaki = [["/", "Beranda"], ["/pengurus/", "Pengurus"], ["/kegiatan/", "Kegiatan"], ["/tentang/", "Tentang"], ["/anggota/", "Anggota"], ["/galeri/", "Galeri"]] %}
 <footer class="footer">
-  <img class="footer-logo" src="/img/logo-kecil.jpg" alt="Logo {{ site.nama }}" width="168" height="204" loading="lazy">
-  <div class="footer-identitas">
-    <div class="footer-nama">{{ site.nama }}</div>
-    <div>{{ site.chapter }} (Est. {{ site.berdiri | tanggal }})</div>
-    <div>Basecamp: {{ site.basecamp }}</div>
+  {% for p in ["kiri-atas","kanan-atas","kiri-bawah","kanan-bawah"] %}<span class="sudut-wadah kaki {{ p }}">{% include "sudut.njk" %}</span>{% endfor %}
+  <div class="footer-atas">
+    <img class="footer-logo" src="/img/logo-kecil.jpg" alt="Logo {{ site.nama }}" width="168" height="204" loading="lazy">
+    <div class="footer-identitas">
+      <div class="footer-nama">{{ site.nama }}</div>
+      <div class="footer-chapter">{{ site.chapter }}</div>
+      <div class="footer-est">Established {{ site.berdiri | tanggal }}</div>
+      <div class="footer-nilai">— {{ site.nilai_inti }}</div>
+    </div>
   </div>
-  <ul class="footer-sosmed">
-    {% for s in site.sosmed %}
-    <li><a href="{{ s.url }}" target="_blank" rel="noopener"><span class="sosmed-nama">{{ s.nama }}</span> <span class="sosmed-akun">{{ s.akun }}</span></a></li>
-    {% endfor %}
-  </ul>
-  <div class="footer-kecil">© {{ "" | tahunIni }} {{ site.nama }} · {{ site.nilai_inti }}</div>
+  <div class="footer-tengah">
+    <nav aria-label="Navigasi footer">
+      <h2 class="footer-judul">Navigasi</h2>
+      <ul class="footer-menu">
+        {% for m in menuKaki %}<li><a href="{{ m[0] }}">{{ m[1] }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+    <div>
+      <h2 class="footer-judul">Markas &amp; Kanal Resmi</h2>
+      <ul class="footer-markas">
+        <li>{{ site.basecamp }}<br>{{ site.provinsi }}</li>
+        {% for s in site.sosmed %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.nama }}: {{ s.akun }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bawah">© {{ site.berdiri | tahun }} {{ site.nama }} • {{ site.chapter }}</div>
 </footer>

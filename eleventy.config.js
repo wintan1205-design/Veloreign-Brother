@@ -29,6 +29,18 @@ export default function (eleventyConfig) {
     const t = new Date();
     return `${hari[t.getDay()]}, ${t.getDate()} ${bulan[t.getMonth()]} ${t.getFullYear()}`;
   });
+  // Anniversary berikutnya (pukul 00:00 WIB) dihitung dari tanggal berdiri
+  const ordinal = (n) => {
+    const s = ["th", "st", "nd", "rd"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  };
+  eleventyConfig.addFilter("anniversary", (berdiri) => {
+    const [y0, m, d] = pecah(berdiri);
+    const sekarang = Date.now();
+    let y = y0 + 1;
+    while (Date.UTC(y, m - 1, d, -7) <= sekarang) y++;
+    return { ke: ordinal(y - y0), tahun: y, tanggal: `${d} ${bulan[m - 1]} ${y}` };
+  });
   eleventyConfig.addFilter("urutTanggal", (list) =>
     [...(list || [])].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal))));
   eleventyConfig.addFilter("ambil", (list, n) => (list || []).slice(0, n));

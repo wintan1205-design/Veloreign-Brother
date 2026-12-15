@@ -1,0 +1,19 @@
+{# Hitung mundur real-time menuju hari jadi klub (tiap tahun, tanggal berdiri).
+   Angka awal dihitung saat build, lalu diperbarui tiap detik oleh js/main.js. #}
+{% set ann = site.berdiri | anniversary %}
+<div class="timer-ann" data-timer-anniversary data-berdiri="{{ site.berdiri }}" role="timer" aria-label="Hitung mundur menuju anniversary {{ site.nama }}">
+  <span class="sudut-kecil kiri-atas" aria-hidden="true"></span><span class="sudut-kecil kanan-atas" aria-hidden="true"></span>
+  <span class="sudut-kecil kiri-bawah" aria-hidden="true"></span><span class="sudut-kecil kanan-bawah" aria-hidden="true"></span>
+  <div class="label timer-judul" data-timer-judul>Menuju {{ ann.ke }} Anniversary • {{ ann.tanggal }}</div>
+  <div class="timer-kotak" data-timer-kotak>
+    <div class="timer-sel"><span class="timer-angka" data-hari>–</span><span class="label">Hari</span></div>
+    <span class="timer-titik" aria-hidden="true">:</span>
+    <div class="timer-sel"><span class="timer-angka" data-jam>--</span><span class="label">Jam</span></div>
+    <span class="timer-titik" aria-hidden="true">:</span>
+    <div class="timer-sel"><span class="timer-angka" data-menit>--</span><span class="label">Menit</span></div>
+    <span class="timer-titik" aria-hidden="true">:</span>
+    <div class="timer-sel"><span class="timer-angka" data-detik>--</span><span class="label">Detik</span></div>
+  </div>
+  <p class="timer-selamat" data-timer-selamat hidden></p>
+  <div class="timer-kaki">Hari jadi {{ site.nama }} · Est. {{ site.berdiri | tanggal }}</div>
+</div>

@@ -8,8 +8,9 @@
 nama: Veloreign Brother
 chapter: Mother Chapter Kota Batam
 kota: Batam
-berdiri: "2026-02-15"            # format TAHUN-BULAN-TANGGAL
-basecamp: Masa Lalu Cafe, Batam
+berdiri: "2026-02-15"            # format TAHUN-BULAN-TANGGAL; juga dipakai timer anniversary
+basecamp: Masa Lalu Cafe, Batam (Sementara Tutup)
+provinsi: Kepulauan Riau
 nilai_inti: Brotherhood • Commitment • Solidarity
 
 # Logo resmi (file ada di src/img/)
