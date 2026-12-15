@@ -38,8 +38,7 @@ tetap sama, dan tanggal ditulis `"TAHUN-BULAN-TANGGAL"`.
 **Foto:** taruh file di `src/img/foto/`, lalu tulis alamatnya, misalnya `foto: /img/foto/ketua.jpg`.
 Kalau dikosongkan (`""`), tampil kotak "Foto menyusul".
 
-**Agenda:** isi `upcomingEvent` di `kegiatan.yml` untuk menampilkan tiket hitung mundur di beranda; selama `null`, tampil kartu "Belum Ada Jadwal Event Terdekat". Agenda lain
-acara yang sudah lewat otomatis pindah ke "Arsip Kegiatan".
+**Agenda:** isi `upcomingEvent` di `kegiatan.yml` untuk menampilkan tiket hitung mundur di beranda; selama `null`, tampil kartu "Belum Ada Jadwal Event Terdekat". Agenda lain yang tanggalnya sudah lewat otomatis pindah ke "Arsip Kegiatan".
 
 ## Menjalankan di komputer (opsional)
 
