@@ -1,14 +1,17 @@
 # =============================================================
 #  KEGIATAN
-#  1) "kategori": jenis kegiatan rutin klub dan penjelasannya.
-#  2) "agenda": jadwal acara. Acara yang tanggalnya sudah lewat
-#     otomatis pindah ke bagian "Arsip Kegiatan". Acara terdekat
-#     yang belum lewat tampil sebagai tiket hitung mundur di beranda.
+#  1) "kategori": budaya kegiatan rutin klub dan penjelasannya.
+#  2) "upcomingEvent": SATU acara terdekat. Kalau diisi, muncul
+#     tiket hitung mundur di Beranda dan di halaman Kegiatan.
+#     Kalau null (belum ada jadwal), yang tampil kartu pengumuman
+#     "Belum Ada Jadwal Event Terdekat" (teksnya di "pengumuman").
+#  3) "agenda": acara-acara berikutnya (opsional). Acara yang
+#     tanggalnya sudah lewat otomatis pindah ke "Arsip Kegiatan".
+#  Aturan isian:
 #     kategori harus salah satu id: touring, kopdar, baksos, gathering
-#     tanggal format TAHUN-BULAN-TANGGAL, jam format 20.00
-#  Agenda di bawah masih CONTOH, sesuaikan dengan jadwal asli.
+#     tanggal format "TAHUN-BULAN-TANGGAL" (pakai tanda kutip)
+#     jam format "20.00"
 # =============================================================
-
 kategori:
   - id: touring
     nama: Touring Bersama
@@ -31,32 +34,42 @@ kategori:
       Pertemuan bulanan seluruh anggota untuk mempererat persaudaraan
       dan menyusun agenda klub ke depan.
 
-agenda:
-  - judul: Kopdar Malam Minggu
-    kategori: kopdar
-    tanggal: "2026-12-19"
-    jam: "20.00"
-    lokasi: Masa Lalu Cafe, Batam
-    ringkasan: Kumpul rutin di basecamp. Ngopi, ngobrol, dan cek kondisi motor.
-    foto: ""
-  - judul: Gathering Akhir Tahun
-    kategori: gathering
-    tanggal: "2026-12-27"
-    jam: "19.30"
-    lokasi: Masa Lalu Cafe, Batam
-    ringkasan: Gathering bulanan penutup tahun, evaluasi setahun perjalanan dan rencana agenda 2027.
-    foto: ""
-  - judul: Touring Awal Tahun ke Barelang
-    kategori: touring
-    tanggal: "2027-01-03"
-    jam: "06.00"
-    lokasi: Titik kumpul Masa Lalu Cafe, tujuan Jembatan Barelang
-    ringkasan: Touring pagi membuka tahun 2027 menyusuri jalur Barelang.
-    foto: ""
-  - judul: Berbagi Bersama Warga
-    kategori: baksos
-    tanggal: "2027-01-17"
-    jam: "08.00"
-    lokasi: Batam (lokasi menyusul)
-    ringkasan: Kegiatan amal berbagi sembako bersama warga sekitar.
-    foto: ""
+# -------------------------------------------------------------
+#  ACARA TERDEKAT
+#  Saat ini belum ada jadwal, jadi isinya null.
+#  Kalau sudah ada, hapus "null" lalu hapus tanda # di contoh
+#  di bawahnya dan ganti isinya. Contoh:
+#
+#  upcomingEvent:
+#    judul: Touring Bersama ke Barelang
+#    kategori: touring
+#    tanggal: "2027-01-17"
+#    jam: "06.00"
+#    lokasi: Titik kumpul Basecamp Masa Lalu Cafe, Batam
+#    ringkasan: Touring pagi menyusuri jalur Barelang.
+# -------------------------------------------------------------
+upcomingEvent: null
+
+# Kartu yang tampil selama upcomingEvent masih null
+pengumuman:
+  label: Pengumuman Agenda • Mother Chapter Batam
+  judul: Belum Ada Jadwal Event Terdekat
+  isi: >-
+    Agenda touring, gathering, maupun bakti sosial berikutnya sedang
+    dipersiapkan oleh pengurus. Pantau terus kanal resmi Instagram dan
+    TikTok Veloreign Brother, atau ikuti agenda silaturahmi rutin di
+    Basecamp Masa Lalu Cafe, Batam.
+
+# -------------------------------------------------------------
+#  AGENDA LAINNYA (opsional, boleh dikosongkan: agenda: [])
+#  Contoh satu acara (hapus tanda # untuk memakai):
+#
+#  agenda:
+#    - judul: Gathering Bulanan
+#      kategori: gathering
+#      tanggal: "2027-02-06"
+#      jam: "19.30"
+#      lokasi: Basecamp Masa Lalu Cafe, Batam
+#      ringkasan: Pertemuan bulanan seluruh anggota.
+# -------------------------------------------------------------
+agenda: []

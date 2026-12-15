@@ -3,7 +3,7 @@ layout: base.njk
 title: Kegiatan
 permalink: /kegiatan/
 ---
-{% set agenda = kegiatan.agenda | urutTanggal %}
+{% set agenda = (kegiatan.agenda or []) | urutTanggal %}
 <section class="bagian">
   <div class="label tengah">Agenda &amp; Budaya Klub</div>
   <h2 class="judul-halaman">Kegiatan</h2>
@@ -18,7 +18,13 @@ permalink: /kegiatan/
 </section>
 
 <section class="bagian">
-  <h2 class="judul-bagian">Agenda Mendatang</h2>
+  <h2 class="judul-bagian">Agenda Terdekat</h2>
+  <div class="agenda-tunggal">{% include "agenda-terdekat.njk" %}</div>
+</section>
+
+{% if agenda.length %}
+<section class="bagian" data-agenda-lain>
+  <h2 class="judul-bagian">Agenda Berikutnya</h2>
   <div class="filter" role="group" aria-label="Saring menurut kategori kegiatan">
     <button type="button" class="filter-tombol" aria-pressed="true" data-saring="semua" data-target="agenda">Semua</button>
     {% for c in kegiatan.kategori %}
@@ -36,6 +42,7 @@ permalink: /kegiatan/
   </div>
   <p class="kosong" data-kosong="agenda" hidden>Belum ada agenda untuk kategori ini.</p>
 </section>
+{% endif %}
 
 <section class="bagian" data-arsip hidden>
   <h2 class="judul-bagian">Arsip Kegiatan</h2>

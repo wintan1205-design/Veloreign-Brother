@@ -29,7 +29,7 @@ Semua isi ada di folder **`src/data/`** dalam format YAML. Tiap file punya komen
 | `tentang.yml` | Sejarah, filosofi nama, filosofi lambang, tujuan komunitas |
 | `pengurus.yml` | Jabatan, nama, dan foto pengurus |
 | `anggota.yml` | Tiga jenjang (Life Member, Prospect, Cavelo) dan daftar anggota |
-| `kegiatan.yml` | Jenis kegiatan dan jadwal agenda |
+| `kegiatan.yml` | Budaya kegiatan, `upcomingEvent` (acara terdekat, `null` = belum ada jadwal), pengumuman, agenda lain |
 | `galeri.yml` | Kategori dan daftar foto galeri |
 
 Aturan singkat YAML: ganti teks di sebelah kanan tanda `:`, jaga jarak spasi di depan baris
@@ -38,7 +38,7 @@ tetap sama, dan tanggal ditulis `"TAHUN-BULAN-TANGGAL"`.
 **Foto:** taruh file di `src/img/foto/`, lalu tulis alamatnya, misalnya `foto: /img/foto/ketua.jpg`.
 Kalau dikosongkan (`""`), tampil kotak "Foto menyusul".
 
-**Agenda:** acara terdekat yang belum lewat otomatis jadi tiket hitung mundur di beranda;
+**Agenda:** isi `upcomingEvent` di `kegiatan.yml` untuk menampilkan tiket hitung mundur di beranda; selama `null`, tampil kartu "Belum Ada Jadwal Event Terdekat". Agenda lain
 acara yang sudah lewat otomatis pindah ke "Arsip Kegiatan".
 
 ## Menjalankan di komputer (opsional)

@@ -1,69 +1,99 @@
 ---
 layout: base.njk
 ---
-{% set agenda = kegiatan.agenda | urutTanggal %}
-
+{# 1. HERO #}
 <section class="hero">
   <div class="hero-teks">
     <h2 class="hero-judul">{% for b in beranda.judul %}<span>{{ b }}</span> {% endfor %}</h2>
-    <div class="hero-garis" aria-hidden="true"></div>
+    <div class="garis-wajik" aria-hidden="true"><span>◆</span></div>
     <p class="hero-nilai">{{ site.nilai_inti }}</p>
     <p class="hero-pengantar">{{ beranda.pengantar }}</p>
     <a class="tombol-garis" href="/tentang/">{{ beranda.tombol }} <span aria-hidden="true">→</span></a>
   </div>
-  <figure class="hero-foto">
+  <div class="hero-foto">
     <picture>
       {% if beranda.foto_utama_kecil %}<source media="(max-width: 700px)" srcset="{{ beranda.foto_utama_kecil }}">{% endif %}
-      <img src="{{ beranda.foto_utama }}" alt="{{ beranda.keterangan_foto }}" width="1800" height="1013" fetchpriority="high">
+      <img src="{{ beranda.foto_utama }}" alt="{{ beranda.alt_foto }}" width="1800" height="1013" fetchpriority="high">
     </picture>
-    <figcaption class="keterangan">{{ beranda.keterangan_foto }}</figcaption>
-  </figure>
-</section>
-
-<section class="info-markas" aria-label="Identitas klub">
-  <div class="info-kotak">
-    <div class="label">Berdiri</div>
-    <div class="info-isi">{{ site.berdiri | tanggal }}</div>
-  </div>
-  <div class="info-kotak">
-    <div class="label">Wilayah</div>
-    <div class="info-isi">{{ site.chapter }}</div>
-  </div>
-  <div class="info-kotak">
-    <div class="label">Basecamp Resmi</div>
-    <div class="info-isi">{{ site.basecamp }}</div>
   </div>
 </section>
 
-<section class="bagian beranda-dua">
-  <div>
-    <div class="judul-baris">
-      <h2 class="judul-bagian">Agenda Terdekat</h2>
-      <a class="label tautan" href="/kegiatan/">Semua kegiatan →</a>
-    </div>
-    <div class="tiket-terdekat" data-tiket-terdekat>
-      {% for k in agenda %}
-      {% set kat = kegiatan.kategori | cari("id", k.kategori) %}
-      <div class="tiket-wadah" data-tanggal-agenda="{{ k.tanggal }}"{% if not loop.first %} hidden{% endif %}>
-        {% include "tiket.njk" %}
-        <p class="tiket-ringkas">{{ k.ringkasan }}</p>
-      </div>
+{# 2. STRIP IDENTITAS #}
+<section class="strip-identitas" aria-label="Identitas klub">
+  <div><div class="label">Berdiri</div><div class="strip-isi">{{ site.berdiri | tanggal }}</div></div>
+  <div><div class="label">Kedudukan</div><div class="strip-isi">{{ site.chapter }}</div></div>
+  <div><div class="label">Basecamp Resmi</div><div class="strip-isi">{{ site.basecamp }}</div></div>
+</section>
+
+{# 3. SEJARAH & FILOSOFI NAMA #}
+<section class="bagian rubrik-sejarah">
+  <div class="rubrik-kepala"><span class="label">Rubrik Editorial</span><h2 class="judul-bagian">Sejarah &amp; Filosofi Nama</h2></div>
+  <div class="sejarah-nama">
+    <article class="kolom-cerita">
+      <h3 class="judul-kolom">Berdiri di Kota Batam</h3>
+      <p class="huruf-awal">{{ tentang.sejarah }}</p>
+      <a class="tombol-garis kecil" href="/tentang/">Baca selengkapnya <span aria-hidden="true">→</span></a>
+    </article>
+    <div class="kolom-nama">
+      {% for f in tentang.filosofi_nama %}
+      <article class="nama-baris">
+        <h3 class="kata-besar">{{ f.kata }}</h3>
+        <div><div class="label">{{ f.sub }}</div><p>{{ f.arti }}</p></div>
+      </article>
       {% endfor %}
-      <p class="kosong" data-tiket-kosong hidden>Agenda berikutnya segera diumumkan. Pantau Instagram kami.</p>
     </div>
-  </div>
-  <div class="kolom-tentang">
-    <h2 class="judul-bagian">Tentang Kami</h2>
-    <p class="huruf-awal">{{ tentang.sejarah }}</p>
-    <a class="tautan label" href="/tentang/">Filosofi nama &amp; lambang →</a>
   </div>
 </section>
 
+{# 4. FILOSOFI LAMBANG #}
 <section class="bagian">
-  <div class="judul-baris">
-    <h2 class="judul-bagian">Sorotan Galeri</h2>
-    <a class="label tautan" href="/galeri/">Buka galeri →</a>
+  <div class="rubrik-kepala"><span class="label">The Crowned Eagle &amp; Ace of Spades</span><h2 class="judul-bagian">Filosofi Lambang</h2></div>
+  <div class="grid-bingkai">
+    {% for f in tentang.filosofi_lambang %}
+    <article class="kotak-bingkai">
+      <h3 class="judul-kolom">{{ f.unsur }}</h3>
+      <p>{{ f.arti }}</p>
+    </article>
+    {% endfor %}
   </div>
+</section>
+
+{# 5. JENJANG KEANGGOTAAN #}
+<section class="bagian">
+  <div class="rubrik-kepala"><span class="label">Tingkatan Resmi Klub</span><h2 class="judul-bagian">Jenjang Keanggotaan</h2></div>
+  <div class="kolom-garis tiga">
+    {% for j in anggota.jenjang %}
+    <article>
+      <h3 class="jenjang-nama">{{ j.nama }}</h3>
+      {% if j.sub %}<div class="jenjang-sub">({{ j.sub }})</div>{% endif %}
+      <p>{{ j.deskripsi }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="tengah aksi"><a class="tombol-garis" href="/anggota/">Lihat direktori anggota <span aria-hidden="true">→</span></a></p>
+</section>
+
+{# 6. PENGUMUMAN AGENDA & BUDAYA KEGIATAN #}
+<section class="bagian">
+  <div class="rubrik-kepala"><span class="label">Agenda &amp; Budaya Klub</span><h2 class="judul-bagian">Kegiatan</h2></div>
+  <div class="agenda-budaya">
+    {% include "agenda-terdekat.njk" %}
+    <div class="daftar-budaya">
+      {% for c in kegiatan.kategori %}
+      <article class="budaya">
+        <h3 class="judul-kolom">{{ c.nama }}</h3>
+        <p>{{ c.deskripsi }}</p>
+      </article>
+      {% endfor %}
+      <a class="tombol-garis" href="/kegiatan/">Lihat semua kegiatan <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+{# 7. SOROTAN GALERI #}
+<section class="bagian">
+  <div class="rubrik-kepala"><span class="label">Dokumentasi</span><h2 class="judul-bagian">Sorotan Galeri</h2></div>
   {% set daftar = galeri.foto | ambil(5) %}
   {% include "galeri-grid.njk" %}
+  <p class="tengah aksi"><a class="tombol-garis" href="/galeri/">Buka galeri penuh <span aria-hidden="true">→</span></a></p>
 </section>

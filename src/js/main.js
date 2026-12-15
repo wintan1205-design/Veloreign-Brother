@@ -36,18 +36,15 @@
     else { angka.textContent = "✓"; satuan.textContent = "selesai"; tiket.classList.add("lewat"); }
   });
 
-  // Beranda: tampilkan hanya agenda terdekat yang belum lewat
-  var terdekat = document.querySelector("[data-tiket-terdekat]");
-  if (terdekat) {
-    var sudahTampil = false;
-    terdekat.querySelectorAll("[data-tanggal-agenda]").forEach(function (w) {
-      var tampil = !sudahTampil && selisihHari(w.getAttribute("data-tanggal-agenda")) >= 0;
-      w.hidden = !tampil;
-      if (tampil) sudahTampil = true;
-    });
-    var kosongTiket = terdekat.querySelector("[data-tiket-kosong]");
-    if (kosongTiket) kosongTiket.hidden = sudahTampil;
-  }
+  // Agenda terdekat: kalau tanggalnya sudah lewat, ganti dengan kartu pengumuman
+  document.querySelectorAll("[data-agenda-terdekat]").forEach(function (blok) {
+    var tiket = blok.querySelector("[data-tiket-utama]");
+    var pengumuman = blok.querySelector("[data-pengumuman]");
+    if (tiket && selisihHari(tiket.getAttribute("data-tanggal-agenda")) < 0) {
+      tiket.hidden = true;
+      if (pengumuman) pengumuman.hidden = false;
+    }
+  });
 
   // Kegiatan: agenda yang sudah lewat pindah ke Arsip (terbaru di atas)
   var arsip = document.querySelector("[data-arsip]");
@@ -59,6 +56,8 @@
     });
     lewat.reverse().forEach(function (a) { daftarArsip.appendChild(a); });
     arsip.hidden = lewat.length === 0;
+    var lain = document.querySelector("[data-agenda-lain]");
+    if (lain && !lain.querySelector("[data-tanggal-agenda]")) lain.hidden = true;
   }
 
   // Tombol saring: data-target menunjuk kelompok elemen (data-kelompok)
@@ -95,5 +94,34 @@
       });
     });
     lightbox.addEventListener("click", function (e) { if (e.target === lightbox || e.target === gambar) lightbox.close(); });
+  }
+
+  // Animasi muncul perlahan saat digulir (fade + naik sedikit, berurutan)
+  var gerakPelan = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !gerakPelan) {
+    var PILIH = [
+      ".bingkai-isi > .bagian", ".bingkai-isi > .strip-identitas",
+      ".strip-identitas > div", ".kolom-garis > *", ".grid-bingkai > *", ".nama-baris", ".kolom-cerita",
+      ".daftar-budaya > *", ".agenda-terdekat", ".info-kotak", ".tujuan li", ".fakta > div",
+      ".pengurus", ".anggota", ".jenjang", ".galeri-item", ".agenda", ".sejarah > *", ".footer"
+    ].join(",");
+    var daftar = Array.prototype.slice.call(document.querySelectorAll(PILIH)).filter(function (el) {
+      return !el.closest(".hero");
+    });
+    // jeda berurutan untuk elemen yang bersebelahan dalam satu wadah
+    var hitung = new Map();
+    daftar.forEach(function (el) {
+      var induk = el.parentElement;
+      var i = hitung.get(induk) || 0;
+      hitung.set(induk, i + 1);
+      el.style.setProperty("--jeda", Math.min(i, 6) * 110 + "ms");
+      el.classList.add("muncul");
+    });
+    var pengamat = new IntersectionObserver(function (entri) {
+      entri.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("tampil"); pengamat.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+    daftar.forEach(function (el) { pengamat.observe(el); });
   }
 })();

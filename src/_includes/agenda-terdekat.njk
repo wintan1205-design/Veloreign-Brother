@@ -1,0 +1,21 @@
+{# Tiket hitung mundur kalau upcomingEvent diisi; kalau null (atau tanggalnya
+   sudah lewat), tampil kartu pengumuman. #}
+{% set ev = kegiatan.upcomingEvent %}
+<div class="agenda-terdekat" data-agenda-terdekat>
+  {% if ev %}
+  {% set k = ev %}{% set kat = kegiatan.kategori | cari("id", ev.kategori) %}
+  <div data-tiket-utama data-tanggal-agenda="{{ ev.tanggal }}">
+    {% include "tiket.njk" %}
+    {% if ev.ringkasan %}<p class="tiket-ringkas">{{ ev.ringkasan }}</p>{% endif %}
+  </div>
+  {% endif %}
+  <div class="pengumuman" data-pengumuman{% if ev %} hidden{% endif %}>
+    <div class="label">{{ kegiatan.pengumuman.label }}</div>
+    <div class="pengumuman-garis" aria-hidden="true"><span>◆</span></div>
+    <h3 class="pengumuman-judul">{{ kegiatan.pengumuman.judul }}</h3>
+    <p>{{ kegiatan.pengumuman.isi }}</p>
+    <ul class="pengumuman-sosmed">
+      {% for s in site.sosmed %}<li><a class="tautan" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.nama }} {{ s.akun }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</div>
