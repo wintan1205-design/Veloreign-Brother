@@ -6,26 +6,27 @@
 #     jenjang harus salah satu dari: life, prospect, cavelo
 #     foto: alamat foto, misalnya /img/foto/budi.jpg ("" = belum ada)
 #  Semua nama di bawah masih CONTOH, ganti dengan data asli.
+#  Urutan jenjang di bawah = urutan tampil (tahap awal ke tertinggi).
 # =============================================================
 
 jenjang:
-  - id: life
-    nama: Life Member
-    deskripsi: >-
-      Anggota penuh yang telah sah menyandang kehormatan patch Veloreign
-      Brother, menjaga marwah organisasi, dan memelihara hubungan baik
-      dengan klub motor lain.
-  - id: prospect
-    nama: Prospect
-    deskripsi: >-
-      Tahap pembinaan aktif di bawah pantauan pengurus, mulai terikat
-      aturan klub dan wajib aktif mengikuti setiap agenda kegiatan.
   - id: cavelo
     nama: Cavelo
     sub: Calon Veloreign Brother
     deskripsi: >-
       Tahap perkenalan awal dan masa pantauan pengurus sebelum memasuki
       pembinaan resmi.
+  - id: prospect
+    nama: Prospect
+    deskripsi: >-
+      Tahap pembinaan aktif di bawah pantauan pengurus, mulai terikat
+      aturan klub dan wajib aktif mengikuti setiap agenda kegiatan.
+  - id: life
+    nama: Life Member
+    deskripsi: >-
+      Anggota penuh yang telah sah menyandang kehormatan patch Veloreign
+      Brother, menjaga marwah organisasi, dan memelihara hubungan baik
+      dengan klub motor lain.
 
 anggota:
   - nama: Nama Anggota

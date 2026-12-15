@@ -111,8 +111,10 @@ main p, main li, main dd, main h2, main h3, main h4 { text-shadow: 0 0 1px rgba(
 .masthead-logo { width: clamp(84px, 11.5vw, 150px); height: auto; mix-blend-mode: lighten; flex: none; }
 .masthead-teks { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 0; flex: 1; text-align: center; }
 .masthead-judul {
-  display: block; font-family: var(--judul); font-weight: 400; color: var(--gading);
-  font-size: clamp(2.4rem, 4.8vw, 4.4rem); line-height: 1.05; white-space: nowrap; letter-spacing: .015em; text-transform: uppercase;
+  display: inline-block; font-family: "Sancreek", "Rye", serif; font-weight: 400; color: var(--gading);
+  font-variant: small-caps; text-transform: none;
+  font-size: clamp(2.8rem, 6.6vw, 6rem); line-height: 1; letter-spacing: .03em; white-space: nowrap;
+  transform: scaleY(1.22); transform-origin: center; margin: .14em 0;
   text-shadow: 0 0 1px rgba(230, 220, 196, .5), 0 2px 0 rgba(0, 0, 0, .6);
 }
 .garis-hias { display: block; height: 6px; border-top: 1px solid rgba(230, 220, 196, .55); border-bottom: 1px solid rgba(230, 220, 196, .55); margin: 0 8%; }
@@ -386,7 +388,7 @@ main p, main li, main dd, main h2, main h3, main h4 { text-shadow: 0 0 1px rgba(
   .nav-menu a[aria-current="page"]::before { content: "▸ "; }
 }
 @media (max-width: 860px) {
-  .masthead-judul { font-size: clamp(26px, 6.4vw, 48px); white-space: normal; }
+  .masthead-judul { font-size: clamp(30px, 8vw, 58px); white-space: normal; }
 }
 @media (max-width: 760px) {
   :root { --bakar: 30px; --bakar-dalam: 9px; --bakar-bayang: 20px; --tepi: 22px; }
@@ -420,7 +422,7 @@ main p, main li, main dd, main h2, main h3, main h4 { text-shadow: 0 0 1px rgba(
 @media (max-width: 460px) {
   .masthead { padding: 16px 30px; }
   .masthead-logo { width: 64px; }
-  .masthead-judul { font-size: clamp(22px, 7.4vw, 34px); }
+  .masthead-judul { font-size: clamp(26px, 9vw, 40px); }
   .garis-hias { margin: 0; }
   .grid-pengurus { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
   .bingkai-foto { border-width: 5px; }
