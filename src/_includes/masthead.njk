@@ -1,13 +1,11 @@
 <header class="masthead">
-  {% if site.logo %}<img class="masthead-logo" src="{{ site.logo }}" alt="Logo {{ site.nama }}">{% endif %}
-  {% if page.url == "/" %}
-  <h1 class="masthead-judul">{{ site.nama }}</h1>
-  {% else %}
-  <a class="masthead-judul masthead-kecil" href="/">{{ site.nama }}</a>
-  {% endif %}
-  <div class="masthead-baris">
-    <span>{{ site.kota }}</span>
-    <span class="masthead-slogan">{{ site.slogan }}</span>
-    <span data-hari-ini>{{ "" | hariIni }}</span>
-  </div>
+  {% for p in ["kiri-atas","kanan-atas","kiri-bawah","kanan-bawah"] %}<span class="sudut-wadah {{ p }}">{% include "sudut.njk" %}</span>{% endfor %}
+  <a class="masthead-isi" href="/" aria-label="{{ site.nama }}, ke beranda">
+    <img class="masthead-logo" src="{{ site.logo }}" alt="Logo {{ site.nama }}: elang bermahkota di dalam kartu as sekop" width="448" height="544">
+    <span class="masthead-teks">
+      <span class="garis-hias" aria-hidden="true"></span>
+      {% if page.url == "/" %}<h1 class="masthead-judul">{{ site.nama }}</h1>{% else %}<span class="masthead-judul">{{ site.nama }}</span>{% endif %}
+      <span class="garis-hias bawah" aria-hidden="true"><svg viewBox="0 0 120 20"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M60 3 L67 10 L60 17 L53 10 Z" fill="currentColor"/><path d="M50 10 C42 2 32 4 30 10 C28 15 36 16 36 11 M70 10 C78 2 88 4 90 10 C92 15 84 16 84 11"/></g></svg></span>
+    </span>
+  </a>
 </header>

@@ -1,0 +1,18 @@
+# =============================================================
+#  HALAMAN BERANDA
+# =============================================================
+
+# Judul besar; tiap baris di bawah = satu baris di layar lebar
+judul:
+  - Satu Bendera
+  - Satu Persaudaraan
+pengantar: >-
+  Veloreign Brother lahir pada 15 Februari 2026 di Kota Batam sebagai
+  Mother Chapter: rumah persaudaraan bagi para pengendara motor custom,
+  classic, dan retro bike yang menempuh jalan bersama di bawah satu bendera.
+tombol: Baca kisah lengkap
+
+# Foto besar di sisi kanan (tampil berwarna asli).
+foto_utama: /img/foto/kebersamaan.jpg
+foto_utama_kecil: /img/foto/kebersamaan-kecil.jpg   # versi ringan untuk HP
+keterangan_foto: Kebersamaan para saudara Veloreign Brother.

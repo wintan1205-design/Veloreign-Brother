@@ -3,12 +3,17 @@
   ["/anggota/", "Anggota"], ["/kegiatan/", "Kegiatan"], ["/galeri/", "Galeri"]
 ] %}
 <nav class="nav" aria-label="Menu utama">
-  <span class="nav-edisi">Edisi {{ site.edisi }} · Est. {{ site.berdiri }}</span>
-  <button class="nav-tombol" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+  <button class="nav-tombol" type="button" aria-expanded="false" aria-controls="nav-menu">
+    <span class="nav-garis" aria-hidden="true"></span><span>Menu</span>
+  </button>
   <ul class="nav-menu" id="nav-menu">
     {% for m in menu %}
     <li><a href="{{ m[0] }}"{% if page.url == m[0] %} aria-current="page"{% endif %}>{{ m[1] }}</a></li>
     {% endfor %}
   </ul>
-  <a class="nav-gabung tombol-gelap" href="/gabung/"{% if page.url == "/gabung/" %} aria-current="page"{% endif %}>Gabung</a>
 </nav>
+<div class="tanggal-baris">
+  <span>{{ site.chapter }}</span>
+  <span>{{ site.nilai_inti }}</span>
+  <span data-hari-ini>{{ "" | hariIni }}</span>
+</div>

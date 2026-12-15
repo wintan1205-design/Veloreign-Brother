@@ -4,14 +4,15 @@ title: Galeri
 permalink: /galeri/
 ---
 <section class="bagian">
-  <div class="label tengah">Arsip Foto</div>
+  <div class="label tengah">Dokumentasi</div>
   <h2 class="judul-halaman">Galeri</h2>
   <div class="filter" role="group" aria-label="Saring foto">
-    <button type="button" class="filter-tombol" aria-pressed="true" data-filter="semua">Semua</button>
-    {% for kat in galeri.foto | unik("kategori") %}
-    <button type="button" class="filter-tombol" aria-pressed="false" data-filter="{{ kat }}">{{ kat }}</button>
+    <button type="button" class="filter-tombol" aria-pressed="true" data-saring="semua" data-target="galeri">Semua</button>
+    {% for c in galeri.kategori %}
+    <button type="button" class="filter-tombol" aria-pressed="false" data-saring="{{ c.id }}" data-target="galeri">{{ c.nama }}</button>
     {% endfor %}
   </div>
   {% set daftar = galeri.foto %}
   {% include "galeri-grid.njk" %}
+  <p class="kosong" data-kosong="galeri" hidden>Belum ada foto untuk kategori ini.</p>
 </section>

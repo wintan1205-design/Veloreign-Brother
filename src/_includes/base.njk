@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title %}{{ title }} · {% endif %}{{ site.nama }}</title>
-<meta name="description" content="{{ deskripsi or site.slogan }}">
-<meta name="theme-color" content="#cbbfa4">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta name="description" content="{{ deskripsi or (site.nama + ' · ' + site.chapter + '. ' + site.nilai_inti) }}">
+<meta name="theme-color" content="#1b1814">
+<link rel="icon" href="/img/ikon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <a class="lewati" href="#isi">Langsung ke isi</a>
 <div class="kertas">
   <div class="halaman">
-    {% include "nav.njk" %}
     {% include "masthead.njk" %}
-    <main id="isi">
+    {% include "nav.njk" %}
+    <main id="isi" class="bingkai-isi">
       {{ content | safe }}
     </main>
     {% include "footer.njk" %}
   </div>
 </div>
-<dialog class="lightbox" id="lightbox" aria-label="Foto">
-  <form method="dialog"><button class="lightbox-tutup" aria-label="Tutup">×</button></form>
+<dialog class="lightbox" id="lightbox" aria-label="Foto layar penuh">
+  <form method="dialog"><button class="lightbox-tutup" aria-label="Tutup foto">×</button></form>
   <img src="" alt="">
   <p class="lightbox-ket"></p>
 </dialog>

@@ -1,0 +1,51 @@
+# =============================================================
+#  HALAMAN TENTANG KAMI
+#  Isi resmi dari AD/ART yang boleh tampil untuk umum.
+# =============================================================
+
+sejarah: >-
+  Veloreign Brother didirikan atas penuh kesadaran pada 15 Februari 2026
+  di Kota Batam, yang menjadi kedudukan Mother Chapter. Klub ini lahir
+  sebagai wadah komunitas pengguna motor custom, classic, dan retro bike
+  yang berlandaskan azas Brotherhood dan Commitment.
+
+# Arti nama klub
+filosofi_nama:
+  - kata: Velo
+    sub: Velocity
+    arti: >-
+      Melambangkan kecepatan yang dimaknai lebih dari sekadar memacu motor
+      dengan kencang, melainkan kendali, ketajaman, dan arah di jalanan.
+  - kata: Reign
+    sub: Kedaulatan
+    arti: >-
+      Bermakna kekuasaan atau kedaulatan: "Merajai Jalanan" dengan
+      kehormatan dan tanggung jawab.
+  - kata: Brother
+    sub: Persaudaraan
+    arti: >-
+      Penegasan bahwa klub ini bukan sekadar teman hobi, melainkan ikatan
+      persaudaraan sejati di mana loyalitas, solidaritas, dan saling menjaga
+      antar anggota adalah nilai tertinggi di atas segalanya.
+
+# Arti lambang (The Crowned Eagle & Ace of Spades)
+filosofi_lambang:
+  - unsur: Elang
+    arti: >-
+      Melambangkan kebebasan jiwa para pengendara di jalanan, kekuatan,
+      dan pandangan yang tajam.
+  - unsur: Mahkota
+    arti: >-
+      Melambangkan kedaulatan, harga diri, kepemimpinan, serta standar
+      kehormatan yang tinggi.
+  - unsur: Kartu As Sekop
+    arti: >-
+      Dalam tradisi biker melambangkan keberanian menghadapi bahaya dan
+      risiko jalanan, sekaligus pengingat akan kefanaan hidup agar setiap
+      anggota menjalani hidup secara maksimal tanpa rasa takut.
+
+tujuan:
+  - Mewadahi para pecinta dan penggemar motor custom, classic, dan retro bike.
+  - Membangun jaringan dan solidaritas yang kokoh antar anggota.
+  - Mengembangkan kreativitas dan karya di dunia motor custom dan retro bike.
+  - Mempromosikan komunitas dengan branding yang positif dan berwibawa.

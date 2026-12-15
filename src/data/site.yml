@@ -1,0 +1,28 @@
+# =============================================================
+#  IDENTITAS KLUB
+#  Dipakai di kepala koran (header), footer, dan beranda.
+#  Ganti teks di sebelah kanan tanda titik dua (:). Jangan ubah
+#  nama di sebelah kiri.
+# =============================================================
+
+nama: Veloreign Brother
+chapter: Mother Chapter Kota Batam
+kota: Batam
+berdiri: "2026-02-15"            # format TAHUN-BULAN-TANGGAL
+basecamp: Masa Lalu Cafe, Batam
+nilai_inti: Brotherhood • Commitment • Solidarity
+
+# Logo resmi (file ada di src/img/)
+logo: /img/logo.jpg
+
+# -------------------------------------------------------------
+#  MEDIA SOSIAL
+#  Tambah baris baru dengan pola yang sama kalau ada akun lain.
+# -------------------------------------------------------------
+sosmed:
+  - nama: Instagram
+    akun: "@veloreign.brothers"
+    url: https://www.instagram.com/veloreign.brothers/
+  - nama: TikTok
+    akun: "@veloreign.brother"
+    url: https://www.tiktok.com/@veloreign.brother

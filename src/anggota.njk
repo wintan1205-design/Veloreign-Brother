@@ -4,27 +4,40 @@ title: Anggota
 permalink: /anggota/
 ---
 <section class="bagian">
-  <div class="label tengah">Buku Daftar Saudara</div>
+  <div class="label tengah">Direktori Saudara</div>
   <h2 class="judul-halaman">Anggota</h2>
-  <p class="pengantar">Tercatat <strong>{{ anggota.anggota | length }}</strong> saudara dalam buku besar Veloreign Brother.</p>
 
-  <label class="cari">
-    <span class="label">Cari nama, motor, atau kota</span>
-    <input type="search" data-cari-anggota placeholder="Ketik di sini…">
-  </label>
-
-  <div class="grid-anggota" data-daftar-anggota>
-    {% for a in anggota.anggota %}
-    <article class="anggota" data-teks="{{ (a.nama + ' ' + a.motor + ' ' + a.asal) | lower }}">
-      <div class="anggota-foto">{% set src = a.foto %}{% set label = "Foto" %}{% include "foto.njk" %}</div>
-      <div>
-        <div class="anggota-no label">No. {{ loop.index | nomor }}</div>
-        <h3 class="anggota-nama">{{ a.nama }}</h3>
-        <div class="anggota-detail">{{ a.motor }} · {{ a.asal }}</div>
-        <div class="anggota-detail"><em>Bergabung {{ a.bergabung }}</em></div>
-      </div>
-    </article>
+  <div class="filter" role="group" aria-label="Saring menurut jenjang">
+    <button type="button" class="filter-tombol" aria-pressed="true" data-saring="semua" data-target="anggota">Semua</button>
+    {% for j in anggota.jenjang %}
+    <button type="button" class="filter-tombol" aria-pressed="false" data-saring="{{ j.id }}" data-target="anggota">{{ j.nama }}</button>
     {% endfor %}
   </div>
-  <p class="kosong" data-anggota-kosong hidden>Tidak ada saudara yang cocok dengan pencarian itu.</p>
+
+  {% for j in anggota.jenjang %}
+  {% set daftar = anggota.anggota | dimana("jenjang", j.id) %}
+  <section class="jenjang" data-kelompok="anggota" data-kategori="{{ j.id }}">
+    <header class="jenjang-kepala">
+      <h3 class="jenjang-nama">{{ j.nama }}{% if j.sub %} <span class="jenjang-sub">({{ j.sub }})</span>{% endif %}</h3>
+      <p>{{ j.deskripsi }}</p>
+      <div class="label">{{ daftar.length }} anggota</div>
+    </header>
+    {% if daftar.length %}
+    <div class="grid-anggota">
+      {% for a in daftar %}
+      <article class="anggota">
+        <div class="anggota-foto">{% set src = a.foto %}{% set label = "Foto " + a.nama %}{% include "foto.njk" %}</div>
+        <h4 class="anggota-nama">{{ a.nama }}</h4>
+        <dl class="anggota-data">
+          <div><dt class="label">Domisili</dt><dd>{{ a.domisili }}</dd></div>
+          <div><dt class="label">Unit</dt><dd>{{ a.motor }}</dd></div>
+        </dl>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="kosong">Belum ada anggota di jenjang ini.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
 </section>

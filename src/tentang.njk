@@ -4,34 +4,50 @@ title: Tentang Kami
 permalink: /tentang/
 ---
 <section class="bagian">
-  <div class="label tengah">Rubrik Sejarah</div>
-  <h2 class="judul-halaman">Dari Garasi Kecil ke Satu Bendera</h2>
-  <div class="artikel-kolom">
-    {% for para in tentang.sejarah %}<p{% if loop.first %} class="huruf-awal"{% endif %}>{{ para }}</p>{% endfor %}
-  </div>
-</section>
-
-<section class="dua-kolom-garis">
-  <div>
-    <h3 class="judul-kolom">Visi</h3>
-    <p class="visi">“{{ tentang.visi }}”</p>
-  </div>
-  <div>
-    <h3 class="judul-kolom">Misi</h3>
-    <ol class="daftar-bernomor">{% for m in tentang.misi %}<li>{{ m }}</li>{% endfor %}</ol>
+  <div class="label tengah">Sejarah &amp; Kedudukan</div>
+  <h2 class="judul-halaman">Tentang Kami</h2>
+  <div class="sejarah">
+    <img class="sejarah-logo" src="{{ site.logo }}" alt="Lambang {{ site.nama }}" width="448" height="544" loading="lazy">
+    <div>
+      <p class="huruf-awal lead">{{ tentang.sejarah }}</p>
+      <dl class="fakta">
+        <div><dt class="label">Berdiri</dt><dd>{{ site.berdiri | tanggal }}</dd></div>
+        <div><dt class="label">Kedudukan</dt><dd>{{ site.chapter }}</dd></div>
+        <div><dt class="label">Azas</dt><dd>Brotherhood &amp; Commitment</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
 <section class="bagian">
-  <h2 class="judul-bagian">Pegangan di Jalan</h2>
-  <div class="tiga-kolom tanpa-garis-bawah">
-    {% for n in tentang.nilai %}
-    <div>
-      <h3 class="judul-kolom">{{ n.judul }}</h3>
-      <p>{{ n.isi }}</p>
-    </div>
+  <h2 class="judul-bagian">Filosofi Nama</h2>
+  <div class="kolom-garis tiga">
+    {% for f in tentang.filosofi_nama %}
+    <article>
+      <h3 class="kata-besar">{{ f.kata }}</h3>
+      <div class="label">{{ f.sub }}</div>
+      <p>{{ f.arti }}</p>
+    </article>
     {% endfor %}
   </div>
 </section>
 
-{% include "iklan-gabung.njk" %}
+<section class="bagian">
+  <h2 class="judul-bagian">Filosofi Lambang</h2>
+  <p class="pengantar">The Crowned Eagle &amp; Ace of Spades</p>
+  <div class="kolom-garis tiga">
+    {% for f in tentang.filosofi_lambang %}
+    <article>
+      <h3 class="judul-kolom">{{ f.unsur }}</h3>
+      <p>{{ f.arti }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bagian">
+  <h2 class="judul-bagian">Tujuan Komunitas</h2>
+  <ol class="tujuan">
+    {% for t in tentang.tujuan %}<li><span class="tujuan-no" aria-hidden="true">{{ loop.index }}</span><span>{{ t }}</span></li>{% endfor %}
+  </ol>
+</section>

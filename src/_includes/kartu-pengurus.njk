@@ -1,8 +1,7 @@
 <figure class="pengurus">
-  <div class="bingkai">{% set src = p.foto %}{% set label = "Foto " + p.jabatan | lower %}{% include "foto.njk" %}</div>
+  <div class="bingkai-foto">{% set src = p.foto %}{% set label = "Foto " + p.jabatan %}{% include "foto.njk" %}</div>
   <figcaption>
+    <div class="pengurus-jabatan label">{{ p.jabatan }}</div>
     <div class="pengurus-nama">{{ p.nama }}</div>
-    <div class="pengurus-jabatan">{{ p.jabatan }}</div>
-    {% if p.motor %}<div class="pengurus-motor">{{ p.motor }}</div>{% endif %}
   </figcaption>
 </figure>

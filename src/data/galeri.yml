@@ -1,0 +1,45 @@
+# =============================================================
+#  GALERI FOTO
+#  Taruh file foto di src/img/foto/, lalu tambahkan blok baru:
+#    - judul: Judul foto
+#      kategori: touring / kopdar / baksos / gathering
+#      gambar: /img/foto/nama-file.jpg
+#      besar: true      # opsional, untuk foto yang tampil besar
+#  Kalau gambar dikosongkan (""), tampil kotak "foto menyusul".
+#  Foto tampil berwarna asli, tanpa filter.
+# =============================================================
+
+# Tombol saring di atas galeri (id dipakai di "kategori" tiap foto)
+kategori:
+  - id: touring
+    nama: Touring
+  - id: kopdar
+    nama: Kopdar
+  - id: baksos
+    nama: Baksos
+  - id: gathering
+    nama: Gathering
+
+foto:
+  - judul: Kebersamaan para saudara Veloreign Brother
+    kategori: gathering
+    gambar: /img/foto/kebersamaan.jpg
+    besar: true
+  - judul: Touring bersama
+    kategori: touring
+    gambar: ""
+  - judul: Kopdar di basecamp
+    kategori: kopdar
+    gambar: ""
+  - judul: Bakti sosial
+    kategori: baksos
+    gambar: ""
+  - judul: Gathering bulanan
+    kategori: gathering
+    gambar: ""
+  - judul: Di jalan
+    kategori: touring
+    gambar: ""
+  - judul: Merawat motor
+    kategori: kopdar
+    gambar: ""

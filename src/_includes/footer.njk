@@ -1,10 +1,14 @@
 <footer class="footer">
-  <div>
+  <img class="footer-logo" src="/img/logo-kecil.jpg" alt="Logo {{ site.nama }}" width="168" height="204" loading="lazy">
+  <div class="footer-identitas">
     <div class="footer-nama">{{ site.nama }}</div>
-    <div>{{ site.alamat }}</div>
+    <div>{{ site.chapter }} (Est. {{ site.berdiri | tanggal }})</div>
+    <div>Basecamp: {{ site.basecamp }}</div>
   </div>
   <ul class="footer-sosmed">
-    {% for s in site.sosmed %}<li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.nama }}</a></li>{% endfor %}
+    {% for s in site.sosmed %}
+    <li><a href="{{ s.url }}" target="_blank" rel="noopener"><span class="sosmed-nama">{{ s.nama }}</span> <span class="sosmed-akun">{{ s.akun }}</span></a></li>
+    {% endfor %}
   </ul>
-  <div class="footer-kecil">Dicetak di jalanan sejak {{ site.berdiri }}.</div>
+  <div class="footer-kecil">© {{ "" | tahunIni }} {{ site.nama }} · {{ site.nilai_inti }}</div>
 </footer>

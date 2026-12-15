@@ -1,0 +1,33 @@
+# =============================================================
+#  SUSUNAN PENGURUS
+#  Susunan masih difinalisasi. Ganti "nama" dengan nama asli dan
+#  isi "foto" dengan alamat foto, misalnya /img/foto/ketua.jpg
+#  (taruh filenya di folder src/img/foto/). Kosongkan foto ("")
+#  kalau belum ada, nanti tampil kotak tempat foto.
+#  Urutan di sini = urutan tampil di website.
+# =============================================================
+
+catatan: Susunan pengurus sedang difinalisasi dan akan diumumkan segera.
+
+pengurus:
+  - jabatan: Ketua
+    nama: Nama Ketua
+    foto: ""
+  - jabatan: Wakil Ketua
+    nama: Nama Wakil Ketua
+    foto: ""
+  - jabatan: Sekretaris
+    nama: Nama Sekretaris
+    foto: ""
+  - jabatan: Bendahara
+    nama: Nama Bendahara
+    foto: ""
+  - jabatan: Humas
+    nama: Nama Humas
+    foto: ""
+  - jabatan: Media
+    nama: Nama Media
+    foto: ""
+  - jabatan: Pengurus Prospek
+    nama: Nama Pengurus Prospek
+    foto: ""

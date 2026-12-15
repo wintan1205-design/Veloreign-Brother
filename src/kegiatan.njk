@@ -3,40 +3,41 @@ layout: base.njk
 title: Kegiatan
 permalink: /kegiatan/
 ---
-{% set akan = kegiatan.kegiatan | akanDatang %}
-{% set lewat = kegiatan.kegiatan | sudahLewat %}
+{% set agenda = kegiatan.agenda | urutTanggal %}
 <section class="bagian">
-  <div class="label tengah">Agenda Mendatang</div>
+  <div class="label tengah">Agenda &amp; Budaya Klub</div>
   <h2 class="judul-halaman">Kegiatan</h2>
-  {% if akan.length %}
-  <div class="grid-tiket">
-    {% for k in akan %}
-    <div class="agenda">
+  <div class="kolom-garis empat">
+    {% for c in kegiatan.kategori %}
+    <article>
+      <h3 class="judul-kolom">{{ c.nama }}</h3>
+      <p>{{ c.deskripsi }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bagian">
+  <h2 class="judul-bagian">Agenda Mendatang</h2>
+  <div class="filter" role="group" aria-label="Saring menurut kategori kegiatan">
+    <button type="button" class="filter-tombol" aria-pressed="true" data-saring="semua" data-target="agenda">Semua</button>
+    {% for c in kegiatan.kategori %}
+    <button type="button" class="filter-tombol" aria-pressed="false" data-saring="{{ c.id }}" data-target="agenda">{{ c.nama }}</button>
+    {% endfor %}
+  </div>
+  <div class="grid-agenda" data-daftar-agenda>
+    {% for k in agenda %}
+    {% set kat = kegiatan.kategori | cari("id", k.kategori) %}
+    <div class="agenda" data-kelompok="agenda" data-kategori="{{ k.kategori }}" data-tanggal-agenda="{{ k.tanggal }}">
       {% include "tiket.njk" %}
       <p>{{ k.ringkasan }}</p>
     </div>
     {% endfor %}
   </div>
-  {% else %}
-  <p class="pengantar">Belum ada agenda baru. Pantau terus, atau tanya admin soal kopdar terdekat.</p>
-  {% endif %}
+  <p class="kosong" data-kosong="agenda" hidden>Belum ada agenda untuk kategori ini.</p>
 </section>
 
-<section class="bagian">
-  <h2 class="judul-bagian">Laporan dari Jalan</h2>
-  <div class="daftar-laporan">
-    {% for k in lewat %}
-    <article class="laporan">
-      <div class="laporan-foto">{% set src = k.foto %}{% set label = k.judul %}{% include "foto.njk" %}</div>
-      <div>
-        <div class="label">{{ k.kategori }} · {{ k.tanggal | tanggalPanjang }}</div>
-        <h3 class="judul-kecil">{{ k.judul }}</h3>
-        {% if k.lokasi %}<p class="keterangan">{{ k.lokasi }}</p>{% endif %}
-        <p>{{ k.ringkasan }}</p>
-      </div>
-    </article>
-    {% else %}
-    <p>Belum ada laporan kegiatan.</p>
-    {% endfor %}
-  </div>
+<section class="bagian" data-arsip hidden>
+  <h2 class="judul-bagian">Arsip Kegiatan</h2>
+  <div class="daftar-arsip" data-daftar-arsip></div>
 </section>

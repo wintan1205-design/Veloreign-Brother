@@ -4,9 +4,9 @@ title: Pengurus
 permalink: /pengurus/
 ---
 <section class="bagian">
-  <div class="label tengah">Susunan Redaksi Jalanan</div>
+  <div class="label tengah">Susunan Pengurus</div>
   <h2 class="judul-halaman">Para Pengurus</h2>
-  <p class="pengantar">Mereka yang memegang kemudi organisasi: mengatur jadwal, menjaga kas, dan memastikan setiap saudara pulang dengan selamat.</p>
+  {% if pengurus.catatan %}<p class="pengantar">{{ pengurus.catatan }}</p>{% endif %}
   <div class="grid-pengurus">
     {% for p in pengurus.pengurus %}{% include "kartu-pengurus.njk" %}{% endfor %}
   </div>

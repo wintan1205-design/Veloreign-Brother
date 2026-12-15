@@ -1,10 +1,14 @@
 // Veloreign Brother: menu HP, tanggal hari ini, hitung mundur tiket,
-// saring galeri, perbesar foto, dan cari anggota.
+// agenda terdekat, saring (anggota/kegiatan/galeri), dan foto layar penuh.
 (function () {
   var HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
   var BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  var sekarang = new Date();
+  var awalHari = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate());
+  function keTanggal(iso) { var p = iso.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function selisihHari(iso) { return Math.round((keTanggal(iso) - awalHari) / 86400000); }
 
-  // Menu di layar kecil
+  // Menu (laci) di layar kecil
   var tombol = document.querySelector(".nav-tombol");
   var menu = document.getElementById("nav-menu");
   if (tombol && menu) {
@@ -12,66 +16,84 @@
       var buka = menu.classList.toggle("buka");
       tombol.setAttribute("aria-expanded", buka ? "true" : "false");
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("buka")) { menu.classList.remove("buka"); tombol.setAttribute("aria-expanded", "false"); tombol.focus(); }
+    });
   }
 
-  // Tanggal di kepala koran
-  var sekarang = new Date();
+  // Tanggal hari ini
   document.querySelectorAll("[data-hari-ini]").forEach(function (el) {
-    el.textContent = (HARI[sekarang.getDay()] + ", " + sekarang.getDate() + " " + BULAN[sekarang.getMonth()]).toUpperCase();
+    el.textContent = HARI[sekarang.getDay()] + ", " + sekarang.getDate() + " " + BULAN[sekarang.getMonth()] + " " + sekarang.getFullYear();
   });
 
-  // Hitung mundur di tiket kegiatan
-  var awalHari = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate());
+  // Hitung mundur di setiap tiket
   document.querySelectorAll(".tiket[data-tanggal]").forEach(function (tiket) {
-    var p = tiket.getAttribute("data-tanggal").split("-").map(Number);
-    var hariH = new Date(p[0], p[1] - 1, p[2]);
-    var selisih = Math.round((hariH - awalHari) / 86400000);
+    var s = selisihHari(tiket.getAttribute("data-tanggal"));
     var angka = tiket.querySelector("[data-angka]");
     var satuan = tiket.querySelector("[data-satuan]");
-    if (selisih > 0) { angka.textContent = selisih; satuan.textContent = "hari lagi"; }
-    else if (selisih === 0) { angka.textContent = "Hari"; satuan.textContent = "ini!"; }
-    else { angka.textContent = "✓"; satuan.textContent = "sudah lewat"; }
+    if (s > 0) { angka.textContent = s; satuan.textContent = "hari lagi"; }
+    else if (s === 0) { angka.textContent = "Hari"; satuan.textContent = "ini!"; }
+    else { angka.textContent = "✓"; satuan.textContent = "selesai"; tiket.classList.add("lewat"); }
   });
 
-  // Saring galeri per kategori
-  var filterTombol = document.querySelectorAll(".filter-tombol");
-  filterTombol.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var pilih = b.getAttribute("data-filter");
-      filterTombol.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      document.querySelectorAll("[data-galeri] .galeri-item").forEach(function (item) {
-        item.hidden = !(pilih === "semua" || item.getAttribute("data-kategori") === pilih);
+  // Beranda: tampilkan hanya agenda terdekat yang belum lewat
+  var terdekat = document.querySelector("[data-tiket-terdekat]");
+  if (terdekat) {
+    var sudahTampil = false;
+    terdekat.querySelectorAll("[data-tanggal-agenda]").forEach(function (w) {
+      var tampil = !sudahTampil && selisihHari(w.getAttribute("data-tanggal-agenda")) >= 0;
+      w.hidden = !tampil;
+      if (tampil) sudahTampil = true;
+    });
+    var kosongTiket = terdekat.querySelector("[data-tiket-kosong]");
+    if (kosongTiket) kosongTiket.hidden = sudahTampil;
+  }
+
+  // Kegiatan: agenda yang sudah lewat pindah ke Arsip (terbaru di atas)
+  var arsip = document.querySelector("[data-arsip]");
+  var daftarArsip = document.querySelector("[data-daftar-arsip]");
+  if (arsip && daftarArsip) {
+    var lewat = [];
+    document.querySelectorAll("[data-daftar-agenda] [data-tanggal-agenda]").forEach(function (a) {
+      if (selisihHari(a.getAttribute("data-tanggal-agenda")) < 0) lewat.push(a);
+    });
+    lewat.reverse().forEach(function (a) { daftarArsip.appendChild(a); });
+    arsip.hidden = lewat.length === 0;
+  }
+
+  // Tombol saring: data-target menunjuk kelompok elemen (data-kelompok)
+  document.querySelectorAll(".filter").forEach(function (grup) {
+    var tombolSaring = grup.querySelectorAll(".filter-tombol");
+    tombolSaring.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var pilih = b.getAttribute("data-saring");
+        var target = b.getAttribute("data-target");
+        tombolSaring.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var ada = 0;
+        document.querySelectorAll('[data-kelompok="' + target + '"]').forEach(function (el) {
+          var cocok = pilih === "semua" || el.getAttribute("data-kategori") === pilih;
+          el.hidden = !cocok;
+          if (cocok && !el.closest("[data-arsip]")) ada++;
+        });
+        var kosong = document.querySelector('[data-kosong="' + target + '"]');
+        if (kosong) kosong.hidden = ada > 0;
       });
     });
   });
 
-  // Perbesar foto galeri
+  // Foto layar penuh
   var lightbox = document.getElementById("lightbox");
   if (lightbox && typeof lightbox.showModal === "function") {
+    var gambar = lightbox.querySelector("img");
+    var ket = lightbox.querySelector(".lightbox-ket");
     document.querySelectorAll(".galeri-buka").forEach(function (b) {
       b.addEventListener("click", function () {
-        lightbox.querySelector("img").src = b.getAttribute("data-src");
-        lightbox.querySelector("img").alt = b.getAttribute("data-ket");
-        lightbox.querySelector(".lightbox-ket").textContent = b.getAttribute("data-ket");
+        gambar.src = b.getAttribute("data-src");
+        gambar.alt = b.getAttribute("data-ket");
+        ket.textContent = b.getAttribute("data-ket");
         lightbox.showModal();
       });
     });
-    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) lightbox.close(); });
-  }
-
-  // Cari anggota
-  var cari = document.querySelector("[data-cari-anggota]");
-  if (cari) {
-    var kosong = document.querySelector("[data-anggota-kosong]");
-    cari.addEventListener("input", function () {
-      var q = cari.value.trim().toLowerCase();
-      var ada = 0;
-      document.querySelectorAll("[data-daftar-anggota] .anggota").forEach(function (a) {
-        var cocok = !q || a.getAttribute("data-teks").indexOf(q) !== -1;
-        a.hidden = !cocok;
-        if (cocok) ada++;
-      });
-      if (kosong) kosong.hidden = ada > 0;
-    });
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox || e.target === gambar) lightbox.close(); });
   }
 })();

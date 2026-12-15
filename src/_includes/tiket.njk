@@ -1,9 +1,9 @@
-{# butuh variabel: k (satu kegiatan) #}
+{# butuh variabel: k (satu agenda), kat (kategori agenda) #}
 <div class="tiket" data-tanggal="{{ k.tanggal }}">
   <div class="tiket-info">
-    <div class="label">Tiket · {{ k.kategori }}</div>
+    <div class="label">Tiket · {{ kat.nama if kat else k.kategori }}</div>
     <div class="tiket-judul">{{ k.judul }}</div>
-    <div class="tiket-detail">{{ k.tanggal | tanggalPanjang }}{% if k.jam %} · {{ k.jam }}{% endif %}{% if k.lokasi %}<br>{{ k.lokasi }}{% endif %}</div>
+    <div class="tiket-detail">{{ k.tanggal | tanggalPanjang }}{% if k.jam %} · {{ k.jam }} WIB{% endif %}{% if k.lokasi %}<br>{{ k.lokasi }}{% endif %}</div>
   </div>
   <div class="tiket-hitung" aria-live="polite">
     <div class="tiket-angka" data-angka>–</div>
