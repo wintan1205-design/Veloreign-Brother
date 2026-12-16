@@ -10,30 +10,33 @@
 catatan: Susunan pengurus sedang difinalisasi dan akan diumumkan segera.
 
 pengurus:
-  - jabatan: Ketua
+  - jabatan: President
     nama: Udeen
     foto: ""
-  - jabatan: Wakil Ketua
+  - jabatan: Vice President
     nama: Erfan
     foto: ""
-  - jabatan: Sekretaris
+  - jabatan: Secretary
     nama: Akram
     foto: ""
-  - jabatan: Bendahara
+  - jabatan: Treasurer
     nama: Edwin
     foto: "/img/foto/Edwin-Bendahara.jpg"
-  - jabatan: Humas
+  - jabatan: Public Relations
     nama: Cleo
     foto: ""
-  - jabatan: Media
+  - jabatan : Club Advisor
+    nama: Pandri
+    foto: ""
+  - jabatan: Media Officer I
     nama: Afran
     foto: "/img/foto/apran.jpeg"
-  - jabatan: Media 2
+  - jabatan: Media Officer II
     nama: Rendy
     foto: ""
-  - jabatan: Pengurus Prospek
+  - jabatan: Prospect Coordinator I
     nama: Rehan
     foto: ""
-  - jabatan: Pengurus Prospek 2
+  - jabatan: Prospect Coordinator II
     nama: Dejan
     foto: ""

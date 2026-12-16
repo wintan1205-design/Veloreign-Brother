@@ -515,7 +515,439 @@ footer {
   background-repeat: no-repeat;
   background-position: center;
   filter: grayscale(100%) contrast(130%);
-  opacity: 0.07;
+  opacity: 0.06;
   pointer-events: none;
   z-index: 0;
+}
+/* Sejajarkan Foto, Garis Bawah Nama & Baris UNIT di Halaman Anggota */
+*:has(> .anggota-data) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+*:has(> .anggota-data) > :first-child {
+  aspect-ratio: 3 / 4 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+*:has(> .anggota-data) > :first-child img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+*:has(> .anggota-data) > :not(:first-child):not(.anggota-data) {
+  line-height: 1.25 !important;
+  min-height: 3.4em !important;
+}
+
+.anggota-data {
+  margin-top: 0 !important;
+}
+
+.anggota-data > div {
+  align-items: baseline !important;
+}
+
+@media (max-width: 460px) {
+  *:has(> .anggota-data) > :not(:first-child):not(.anggota-data) {
+    min-height: auto !important;
+  }
+}
+/* Hero "Satu Bendera Satu Persaudaraan" — Khusus Beranda */
+main#isi > :first-child:has(img):has(a) {
+  grid-template-columns: 0.92fr 1.08fr !important;
+}
+
+main#isi > :first-child:has(img) > :first-child:has(a) {
+  position: relative !important;
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(ellipse 95px 150px at 0% 16%, rgba(114, 76, 36, 0.28) 0%, transparent 75%),
+    radial-gradient(ellipse 105px 170px at 0% 54%, rgba(122, 82, 40, 0.22) 0%, transparent 75%),
+    radial-gradient(ellipse 95px 150px at 0% 88%, rgba(110, 72, 34, 0.28) 0%, transparent 75%),
+    linear-gradient(90deg, rgba(114, 76, 36, 0.34) 0%, rgba(138, 98, 54, 0.16) 14%, rgba(162, 122, 76, 0.05) 28%, transparent 42%) !important;
+  box-shadow:
+    inset 36px 0 38px -22px rgba(98, 62, 26, 0.44),
+    inset 10px 0 14px -6px rgba(84, 50, 18, 0.30) !important;
+}
+main#isi > :first-child:has(img) > :first-child:has(a) h1,
+main#isi > :first-child:has(img) > :first-child:has(a) h2 {
+  font-family: "Rye", serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(28px, 3.25vw, 46px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #1c1610 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+
+main#isi > :first-child:has(img) > :first-child:has(a) p:first-of-type {
+  font-family: "Old Standard TT", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(12.5px, 1.15vw, 16px) !important;
+  letter-spacing: 0.03em !important;
+  color: #1c1610 !important;
+}
+
+main#isi > :first-child:has(img) > :first-child:has(a) p:not(:first-of-type) {
+  font-family: "Old Standard TT", Georgia, serif !important;
+  font-size: clamp(14px, 1.05vw, 16px) !important;
+  line-height: 1.48 !important;
+  color: #241c14 !important;
+  max-width: 44ch !important;
+}
+
+main#isi > :first-child:has(img) > :first-child:has(a) a {
+  display: inline-block !important;
+  width: fit-content !important;
+  font-family: "Oswald", sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  padding: 8px 20px !important;
+  border: 1.5px solid #241c14 !important;
+  background-color: transparent !important;
+  color: #1c1610 !important;
+}
+
+@media (max-width: 820px) {
+  main#isi > :first-child:has(img):has(a) {
+    grid-template-columns: 1fr !important;
+  }
+
+  main#isi > :first-child:has(img) > :first-child:has(a) {
+    padding-top: 32px !important;
+    padding-bottom: 28px !important;
+  }
+}
+
+/* Hero "Satu Bendera Satu Persaudaraan" — Efek Tepi Karat di Ujung Kiri Frame */
+main#isi > :first-child:has(img) {
+  grid-template-columns: 0.92fr 1.08fr !important;
+}
+
+main#isi > :first-child:has(img) > :first-child {
+  position: relative !important;
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(ellipse 95px 150px at 0% 16%, rgba(114, 76, 36, 0.28) 0%, transparent 75%),
+    radial-gradient(ellipse 105px 170px at 0% 54%, rgba(122, 82, 40, 0.22) 0%, transparent 75%),
+    radial-gradient(ellipse 95px 150px at 0% 88%, rgba(110, 72, 34, 0.28) 0%, transparent 75%),
+    linear-gradient(90deg, rgba(114, 76, 36, 0.34) 0%, rgba(138, 98, 54, 0.16) 14%, rgba(162, 122, 76, 0.05) 28%, transparent 42%) !important;
+  box-shadow:
+    inset 36px 0 38px -22px rgba(98, 62, 26, 0.44),
+    inset 10px 0 14px -6px rgba(84, 50, 18, 0.30) !important;
+}
+
+main#isi > :first-child:has(img) > :first-child h1,
+main#isi > :first-child:has(img) > :first-child h2 {
+  font-family: "Oswald", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(29px, 3.15vw, 44px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: 0.005em !important;
+  text-transform: uppercase !important;
+  color: #1c1610 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+main#isi > :first-child:has(img) > :first-child p:first-of-type {
+  font-family: "Old Standard TT", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(12.5px, 1.15vw, 16px) !important;
+  letter-spacing: 0.03em !important;
+  color: #1c1610 !important;
+}
+
+main#isi > :first-child:has(img) > :first-child p:not(:first-of-type) {
+  font-family: "Old Standard TT", Georgia, serif !important;
+  font-size: clamp(14px, 1.05vw, 16px) !important;
+  line-height: 1.48 !important;
+  color: #241c14 !important;
+  max-width: 44ch !important;
+}
+
+main#isi > :first-child:has(img) > :first-child a {
+  display: inline-block !important;
+  width: fit-content !important;
+  font-family: "Oswald", sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  padding: 8px 20px !important;
+  border: 1.5px solid #241c14 !important;
+  background-color: transparent !important;
+  color: #1c1610 !important;
+}
+
+@media (max-width: 820px) {
+  main#isi > :first-child:has(img) {
+    grid-template-columns: 1fr !important;
+  }
+
+  main#isi > :first-child:has(img) > :first-child {
+    padding-top: 32px !important;
+    padding-bottom: 28px !important;
+  }
+}
+/* Tengahkan Vertikal & Horizontal Bingkai Berdiri, Kedudukan, Basecamp Resmi */
+main#isi > :first-child:has(img):has(a) + * > * {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+main#isi > :first-child:has(img):has(a) + * > * > * {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+/* Bersihkan latar kecokelatan di <header> halaman Tentang, Pengurus, dll */
+body main#isi > :first-child:first-of-type > header,
+body main#isi > :first-child:first-of-type > :not(:has(a)) {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+/* Font Header Utama — Carnivalee Freakshow (Memanjang & Penuh Frame Header) */
+@font-face {
+  font-family: "Carnivalee Freakshow";
+  src: url("./font-header.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.masthead,
+.masthead * {
+  font-family: "Carnivalee Freakshow", serif !important;
+  font-weight: 400 !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+}
+
+.masthead h1,
+.masthead p,
+.masthead span,
+.masthead a {
+  font-size: clamp(38px, 6.3vw, 86px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: 0.06em !important;
+  word-spacing: 0.16em !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 768px) {
+  .masthead h1,
+  .masthead p,
+  .masthead span,
+  .masthead a {
+    font-size: clamp(25px, 6.8vw, 38px) !important;
+    letter-spacing: 0.035em !important;
+    word-spacing: 0.08em !important;
+    white-space: normal !important;
+  }
+}
+/* =========================================================
+   HEADER UTAMA (MASTHEAD) — VELOREIGN BROTHER
+   ========================================================= */
+@font-face {
+  font-family: "Carnivalee Freakshow";
+  src: url("./font-header.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Ruang tepi diperlebar agar logo bebas dari ornamen sudut */
+html body header.masthead {
+  padding: 24px 54px !important;
+}
+
+/* Kolom kiri & kanan dibuat simetris 145px agar judul 100% lurus di tengah */
+html body header.masthead .masthead-isi {
+  display: grid !important;
+  grid-template-columns: 185px minmax(0, 1fr) 185px !important;
+  align-items: center !important;
+  gap: 16px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+}
+
+
+html body header.masthead .masthead-isi::after {
+  content: "" !important;
+}
+
+html body header.masthead .masthead-logo {
+  display: block !important;
+  justify-self: end !important;
+  align-self: center !important;
+  width: 138px !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+
+html body header.masthead .masthead-isi .masthead-teks {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  max-width: 680px !important;
+  margin: 0 auto !important;
+  min-width: 0 !important;
+}
+
+/* 1. Teks Atas + Garis Bawah Penuh: MOTHER CHAPTER KOTA BATAM */
+html body header.masthead .masthead-isi .masthead-teks .masthead-kicker {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  font-family: "Old Standard TT", Georgia, serif !important;
+  font-size: clamp(9.5px, 0.88vw, 11.5px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.24em !important;
+  word-spacing: normal !important;
+  text-transform: uppercase !important;
+  color: rgba(235, 224, 200, 0.86) !important;
+  margin: 0 0 9px 0 !important;
+  padding: 0 0 7px 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(235, 224, 200, 0.42) !important;
+  background: transparent !important;
+  white-space: nowrap !important;
+}
+
+/* 2. Judul Utama: VELOREIGN BROTHER */
+html body header.masthead .masthead-isi .masthead-teks .masthead-judul {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  font-family: "Carnivalee Freakshow", serif !important;
+  font-weight: 400 !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  font-size: clamp(34px, 4.7vw, 66px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.13em !important;
+  color: #f0e6d2 !important;
+  margin: 0 0 9px 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 3. Sub-judul: ——— OFFICIAL WEBSITE ——— (Ukuran & Jarak Huruf Sama Persis dengan Atas) */
+html body header.masthead .masthead-isi .masthead-teks .masthead-sub {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  width: 100% !important;
+  margin: 0 0 6px 0 !important;
+  padding: 0 !important;
+}
+
+html body header.masthead .masthead-isi .masthead-teks .masthead-sub .sub-garis {
+  display: block !important;
+  flex: 1 !important;
+  height: 1px !important;
+  background: rgba(235, 224, 200, 0.42) !important;
+}
+
+html body header.masthead .masthead-isi .masthead-teks .masthead-sub .sub-teks {
+  display: block !important;
+  font-family: "Old Standard TT", Georgia, serif !important;
+  font-size: clamp(9.5px, 0.88vw, 11.5px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.24em !important;
+  word-spacing: normal !important;
+  text-transform: uppercase !important;
+  color: rgba(235, 224, 200, 0.86) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  white-space: nowrap !important;
+}
+
+/* 4. Ornamen Bawah */
+html body header.masthead .masthead-isi .masthead-teks .masthead-ornamen {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  color: rgba(235, 224, 200, 0.82) !important;
+  margin-top: 2px !important;
+}
+/* =========================================================
+   RESPONSIF LAYAR HP (Logo Proporsional & Bebas Sudut)
+   ========================================================= */
+@media (max-width: 768px) {
+  html body header.masthead {
+    padding: 14px 26px !important;
+  }
+
+  html body header.masthead .masthead-isi {
+    grid-template-columns: 80px minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  html body header.masthead .masthead-isi::after {
+    display: none !important;
+  }
+
+  html body header.masthead .masthead-logo {
+    justify-self: center !important;
+    width: 78px !important;
+  }
+
+  html body header.masthead .masthead-isi .masthead-teks {
+    max-width: 100% !important;
+  }
+
+  html body header.masthead .masthead-isi .masthead-teks .masthead-kicker {
+    font-size: clamp(7px, 1.85vw, 9px) !important;
+    letter-spacing: 0.12em !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 5px !important;
+  }
+
+  html body header.masthead .masthead-isi .masthead-teks .masthead-judul {
+    font-size: clamp(20px, 5.3vw, 28px) !important;
+    letter-spacing: 0.025em !important;
+    word-spacing: 0.06em !important;
+    margin-bottom: 5px !important;
+  }
+
+  html body header.masthead .masthead-isi .masthead-teks .masthead-sub {
+    gap: 8px !important;
+    margin-bottom: 4px !important;
+  }
+
+  html body header.masthead .masthead-isi .masthead-teks .masthead-sub .sub-teks {
+    font-size: clamp(7px, 1.85vw, 9px) !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  html body header.masthead .masthead-isi .masthead-teks .masthead-ornamen svg {
+    width: 54px !important;
+    height: 9px !important;
+  }
 }
