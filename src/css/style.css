@@ -956,3 +956,31 @@ html body header.masthead .masthead-isi .masthead-teks .masthead-ornamen {
     height: 9px !important;
   }
 }
+
+/* =========================================================
+   HP & TABLET KECIL: logo di atas, teks di bawah, semua lurus di tengah
+   ========================================================= */
+@media (max-width: 900px) {
+  html body header.masthead {
+    padding: 18px 30px !important;
+  }
+  html body header.masthead .masthead-isi {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    gap: 10px !important;
+  }
+  html body header.masthead .masthead-isi::after {
+    display: none !important;
+  }
+  html body header.masthead .masthead-logo {
+    justify-self: center !important;
+    width: clamp(68px, 18vw, 110px) !important;
+  }
+  html body header.masthead .masthead-isi .masthead-teks {
+    width: 100% !important;
+    max-width: 520px !important;
+  }
+  html body header.masthead .masthead-isi .masthead-teks .masthead-judul {
+    font-size: min(40px, calc(100cqw / 12.7)) !important;
+  }
+}
