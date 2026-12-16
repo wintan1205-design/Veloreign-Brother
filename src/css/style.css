@@ -483,3 +483,39 @@ main p, main li, main dd, main h2, main h3, main h4 { text-shadow: 0 0 1px rgba(
 }
 @media (prefers-reduced-motion: reduce) { .galeri-buka img { transition: none; } }
 @media print { body { background: #fff; } .kertas::after, .kertas::before, .nav, .lightbox { display: none; } }
+/* Watermark Logo Semi-Transparan Halaman Utama */
+/* Watermark Logo Transparan Halaman Utama */
+/* Watermark Logo Halus di Belakang Teks */
+/* Watermark Lambang Elang Bersih di Belakang Teks */
+/* Watermark Lambang Elang Bersih (Presisi Tengah di HP, iPad & Desktop) */
+/* Watermark Lambang Elang Melayang (Presisi Tengah & Tidak Tembus Header) */
+/* Watermark Lambang Elang Melayang (Tengah Presisi & Bebas dari Header/Hero) */
+/* Watermark Lambang Elang Melayang (Tengah Presisi & Utuh) */
+header,
+.nav {
+  position: relative;
+  z-index: 2;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.watermark-beranda {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(520px, 75vw);
+  height: min(520px, 75vw);
+  transform: translateX(14%);
+  background-image: url("/img/ikon-background-removed.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: grayscale(100%) contrast(130%);
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}

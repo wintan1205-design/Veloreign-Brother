@@ -11,23 +11,29 @@ catatan: Susunan pengurus sedang difinalisasi dan akan diumumkan segera.
 
 pengurus:
   - jabatan: Ketua
-    nama: Nama Ketua
+    nama: Udeen
     foto: ""
   - jabatan: Wakil Ketua
-    nama: Nama Wakil Ketua
+    nama: Erfan
     foto: ""
   - jabatan: Sekretaris
-    nama: Nama Sekretaris
+    nama: Akram
     foto: ""
   - jabatan: Bendahara
-    nama: Nama Bendahara
-    foto: ""
+    nama: Edwin
+    foto: "/img/foto/Edwin-Bendahara.jpg"
   - jabatan: Humas
-    nama: Nama Humas
+    nama: Cleo
     foto: ""
   - jabatan: Media
-    nama: Nama Media
+    nama: Afran
+    foto: "/img/foto/apran.jpeg"
+  - jabatan: Media 2
+    nama: Rendy
     foto: ""
   - jabatan: Pengurus Prospek
-    nama: Nama Pengurus Prospek
+    nama: Rehan
+    foto: ""
+  - jabatan: Pengurus Prospek 2
+    nama: Dejan
     foto: ""

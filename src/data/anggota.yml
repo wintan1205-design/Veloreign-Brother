@@ -10,35 +10,35 @@
 # =============================================================
 
 jenjang:
-  - id: cavelo
-    nama: Cavelo
-    sub: Calon Veloreign Brother
-    deskripsi: >-
-      Tahap perkenalan awal dan masa pantauan pengurus sebelum memasuki
-      pembinaan resmi.
-  - id: prospect
-    nama: Prospect
-    deskripsi: >-
-      Tahap pembinaan aktif di bawah pantauan pengurus, mulai terikat
-      aturan klub dan wajib aktif mengikuti setiap agenda kegiatan.
   - id: life
     nama: Life Member
     deskripsi: >-
       Anggota penuh yang telah sah menyandang kehormatan patch Veloreign
       Brother, menjaga marwah organisasi, dan memelihara hubungan baik
       dengan klub motor lain.
+  - id: prospect
+    nama: Prospect
+    deskripsi: >-
+      Tahap pembinaan aktif di bawah pantauan pengurus, mulai terikat
+      aturan klub dan wajib aktif mengikuti setiap agenda kegiatan.
+  - id: cavelo
+    nama: Cavelo
+    sub: Calon Veloreign Brother
+    deskripsi: >-
+      Tahap perkenalan awal dan masa pantauan pengurus sebelum memasuki
+      pembinaan resmi.
 
 anggota:
-  - nama: Nama Anggota
+  - nama: Edwin Tan
+    jenjang:  life 
+    domisili: Taman kota baloi
+    motor: Xsr155 Api
+    foto: "/img/foto/edwin-bendahara.JPG"
+  - nama: Muhammad Afran Almubarak
     jenjang: life
-    domisili: Batam Center
-    motor: Honda CB100 Custom
-    foto: ""
-  - nama: Nama Anggota
-    jenjang: life
-    domisili: Nagoya
-    motor: Yamaha RX-King Retro
-    foto: ""
+    domisili: Temteng (Tembesi Tengah)
+    motor: Xsr Davidson
+    foto: "/img/foto/apran.jpeg"
   - nama: Nama Anggota
     jenjang: life
     domisili: Sekupang

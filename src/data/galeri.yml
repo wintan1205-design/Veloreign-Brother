@@ -25,15 +25,48 @@ foto:
     kategori: gathering
     gambar: /img/foto/kebersamaan.jpg
     besar: true
+  - judul: "Veloreign Brother di Batam Auto Week"
+    kategori: "Gathering" # Pilihan resmi: Touring, Kopdar, Baksos, atau Gathering
+    gambar: "/img/foto/acara-batam-auto-week.jpeg"
+  - judul: "Momen Kenaikan Jenjang Prospect"
+    kategori: "Gathering"
+    gambar: "/img/foto/acara-kenaikan-prospek.JPG"
+  - judul: "Identitas Patch Veloreign Brother"
+    kategori: "kopdar"
+    gambar: "/img/foto/foto-patch-belakang.jpg"
+  - judul: "Kebersamaan Saudara Veloreign Brother"
+    kategori: "gathering"
+    gambar: "/img/foto/kebersamaan-2.jpg"
+  - judul: "Veloreign Brother Collaboration"
+    kategori: "gathering"
+    gambar: "/img/foto/acara-collaboration.jpeg"
+  - judul: "Momen Solid Veloreign Brother V"
+    kategori: "gathering"
+    gambar: "/img/foto/kebersamaan-5.JPG"
+  - judul: "Momen Solid Veloreign Brother VI"
+    kategori: "gathering"
+    gambar: "/img/foto/kebersamaan-6.JPG"
+  - judul: "Momen Solid Veloreign Brother VII"
+    kategori: "gathering"
+    gambar: "/img/foto/kebersamaan-7.JPG"
   - judul: Touring bersama
     kategori: touring
     gambar: ""
   - judul: Kopdar di basecamp
     kategori: kopdar
-    gambar: ""
-  - judul: Bakti sosial
-    kategori: baksos
-    gambar: ""
+    gambar: "/img/foto/kebersamaan-3.JPG"
+  - judul: "Bakti Sosial Berbagi Sembako & Takjil"
+    kategori: "baksos"
+    gambar: "/img/foto/berbagi-sembako-dan-takjil.JPG"
+  - judul: "Bakti Sosial Berbagi Sembako & Takjil II"
+    kategori: "baksos"
+    gambar: "/img/foto/berbagi-sembako-dan-takjil-2.JPG"
+  - judul: "Bakti Sosial Berbagi Sembako & Takjil III"
+    kategori: "baksos"
+    gambar: "/img/foto/berbagi-sembako-dan-takjil-3.JPG"
+  - judul: "Bakti Sosial Berbagi Sembako & Takjil IV"
+    kategori: "baksos"
+    gambar: "/img/foto/berbagi-sembako-dan-takjil-4.jpg"
   - judul: Gathering bulanan
     kategori: gathering
     gambar: ""
