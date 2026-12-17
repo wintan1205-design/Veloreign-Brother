@@ -19,6 +19,8 @@ kategori:
     nama: Baksos
   - id: gathering
     nama: Gathering
+  - id: connect
+    nama: Connection
 
 foto:
   - judul: Kebersamaan para saudara Veloreign Brother
@@ -48,7 +50,7 @@ foto:
     gambar: "/img/foto/kebersamaan-6.JPG"
   - judul: "Momen Solid Veloreign Brother VII"
     kategori: "gathering"
-    gambar: "/img/foto/kebersamaan-7.JPG"
+    gambar: ""
   - judul: Touring bersama
     kategori: touring
     gambar: ""
@@ -67,12 +69,17 @@ foto:
   - judul: "Bakti Sosial Berbagi Sembako & Takjil IV"
     kategori: "baksos"
     gambar: "/img/foto/berbagi-sembako-dan-takjil-4.jpg"
-  - judul: Gathering bulanan
+
+  - judul: Acara Sahur On The Road
     kategori: gathering
-    gambar: ""
-  - judul: Di jalan
-    kategori: touring
-    gambar: ""
-  - judul: Merawat motor
-    kategori: kopdar
-    gambar: ""
+    gambar: "/img/foto/sotr1.jpg"
+  - judul: Acara Sahur On The Road
+    kategori: gathering
+    gambar: "/img/foto/sotr3.jpg"
+  - judul: Connection Bersama BBMC 1%
+    kategori: connect
+    gambar: "/img/foto/sotr2.jpg"
+  - judul: Acara Sahur On The Road
+    kategori: gathering
+    gambar: "/img/foto/sotr4.jpg"
+

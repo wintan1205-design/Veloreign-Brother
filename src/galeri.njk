@@ -6,13 +6,62 @@ permalink: /galeri/
 <section class="bagian">
   <div class="label tengah">Dokumentasi</div>
   <h2 class="judul-halaman">Galeri</h2>
-  <div class="filter" role="group" aria-label="Saring foto">
-    <button type="button" class="filter-tombol" aria-pressed="true" data-saring="semua" data-target="galeri">Semua</button>
-    {% for c in galeri.kategori %}
-    <button type="button" class="filter-tombol" aria-pressed="false" data-saring="{{ c.id }}" data-target="galeri">{{ c.nama }}</button>
-    {% endfor %}
+
+  <div class="tab-galeri" role="tablist" aria-label="Pilih jenis galeri">
+    <button
+      type="button"
+      class="tab-galeri-btn aktif"
+      role="tab"
+      aria-selected="true"
+      aria-controls="panel-foto"
+      data-target="panel-foto">
+      FOTO
+    </button>
+    <button
+      type="button"
+      class="tab-galeri-btn"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-video"
+      data-target="panel-video">
+      VIDEO
+    </button>
   </div>
-  {% set daftar = galeri.foto %}
-  {% include "galeri-grid.njk" %}
-  <p class="kosong" data-kosong="galeri" hidden>Belum ada foto untuk kategori ini.</p>
+
+  <div id="panel-foto" role="tabpanel">
+    {% set daftar = galeri.foto %}
+    {% include "galeri-grid.njk" %}
+  </div>
+
+  <div id="panel-video" role="tabpanel" hidden>
+    {% include "video-grid.njk" %}
+  </div>
 </section>
+
+<script>
+  (() => {
+    const tombolTab = document.querySelectorAll(".tab-galeri-btn");
+    const panelFoto = document.getElementById("panel-foto");
+    const panelVideo = document.getElementById("panel-video");
+
+    tombolTab.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.target;
+
+        tombolTab.forEach((b) => {
+          const aktif = b === btn;
+          b.classList.toggle("aktif", aktif);
+          b.setAttribute("aria-selected", aktif ? "true" : "false");
+        });
+
+        const bukaFoto = target === "panel-foto";
+        panelFoto.hidden = !bukaFoto;
+        panelVideo.hidden = bukaFoto;
+
+        if (bukaFoto) {
+          panelVideo.querySelectorAll("video").forEach((v) => v.pause());
+        }
+      });
+    });
+  })();
+</script>

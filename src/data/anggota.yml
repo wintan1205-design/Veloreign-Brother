@@ -28,40 +28,80 @@ jenjang:
       Tahap perkenalan awal dan masa pantauan pengurus sebelum memasuki
       pembinaan resmi.
 
+#LIFE MEMBER
 anggota:
   - nama: Edwin Tan
     jenjang:  life 
     motor: Xsr155 Api
     foto: "/img/foto/edwin-bendahara.JPG"
+
   - nama: Muhammad Afran Almubarak
     jenjang: life
     motor: Xsr Davidson
     foto: "/img/foto/apran.jpeg"
-  - nama: Nama Anggota
+
+  - nama: Syafrudin Ahmad Syahbudin
     jenjang: life
-    motor: Kawasaki W175
-    foto: ""
-  - nama: Nama Anggota
+    motor: "-"
+    foto: "/img/foto/udin.JPG"
+
+  - nama: Erfan
     jenjang: life
-    motor: Royal Enfield Classic 350
-    foto: ""
+    motor: Xsr155 
+    foto: "/img/foto/erfan.JPG"
+
+  - nama: Cleophas
+    jenjang: life
+    motor: "-"
+    foto: "/img/foto/cleo.JPG"
+
+  - nama: Dejan Febrian
+    jenjang: life
+    motor: Benelli Patagonian Eagle
+    foto: "/img/foto/dejan.JPG"
+
+  - nama: Rendy Sandik
+    jenjang: life
+    motor: Xsr155
+    foto: "/img/foto/rendy.jpeg"
+
+#PROSPECT 
+  - nama: Fahril Pratama
+    jenjang: prospect
+    motor: Xsr155
+    foto: "/img/foto/aril.JPG"
+
+  - nama: Herman Panjaitan
+    jenjang: prospect
+    motor: Xsr155
+    foto: "/img/foto/herman.JPG"
+
+  - nama: Umar Shidiq Syahroni
+    jenjang: prospect
+    motor: Royal Enfield Meteor 350
+    foto: "/img/foto/umar.JPG"
+
+  - nama: Rachmad Yusuf
+    jenjang: prospect
+    motor: Bennelli Evo
+    foto: "/img/foto/ucup.jpeg"
+
+  - nama: Randi Putra Pratama
+    jenjang: prospect
+    motor: Xsr155
+    foto: "/img/foto/randi.jpeg"
+
+  - nama: Zacky
+    jenjang: prospect
+    motor: Thunder 125 Custom 
+    foto: "/img/foto/jek.jpeg"
+
+  - nama: M Ridho Rafaes
+    jenjang: prospect
+    motor: Motobi 152
+    foto: "/img/foto/rido2.jpeg"
+
   - nama: Nama Anggota
     jenjang: prospect
-    motor: Honda GL Pro Custom
-    foto: ""
-  - nama: Nama Anggota
-    jenjang: prospect
-    motor: Yamaha XSR155
-    foto: ""
-  - nama: Nama Anggota
-    jenjang: prospect
-    motor: Suzuki Thunder 125 Custom
-    foto: ""
-  - nama: Nama Anggota
-    jenjang: cavelo
-    motor: Honda Win 100 Custom
-    foto: ""
-  - nama: Nama Anggota
-    jenjang: cavelo
     motor: Yamaha Scorpio Custom
     foto: ""

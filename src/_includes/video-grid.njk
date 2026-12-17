@@ -1,0 +1,40 @@
+<div class="video-grid">
+  {% for item in video %}
+    {% set kelasRasio = "video-vertikal" if (item.rasio == "vertikal" or (not item.rasio and item.tipe == "tiktok")) else "video-lanskap" %}
+    <figure class="kartu-video">
+      <div class="video-wadah {{ kelasRasio }}">
+        {% if item.tipe == "mp4" and item.src %}
+          <video
+            controls
+            preload="metadata"
+            playsinline
+            {% if item.poster %}poster="{{ item.poster }}"{% endif %}>
+            <source src="{{ item.src }}" type="video/mp4">
+            Browser tidak mendukung pemutar video HTML5.
+          </video>
+        {% elif item.tipe == "tiktok" and item.tiktok_id %}
+          <iframe
+          <iframe
+  src="https://www.tiktok.com/embed/v2/{{ item.tiktok_id }}"
+  title="{{ item.judul }}"
+  loading="lazy"
+  allow="fullscreen; encrypted-media"
+  allowfullscreen
+  referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+
+        {% else %}
+          <div class="video-kosong">
+            <span>Video menyusul</span>
+          </div>
+        {% endif %}
+      </div>
+      <figcaption class="video-keterangan">
+        <span class="video-judul">{{ item.judul }}</span>
+        {% if item.kategori %}
+          <span class="video-kategori"> · {{ item.kategori }}</span>
+        {% endif %}
+      </figcaption>
+    </figure>
+  {% endfor %}
+</div>
