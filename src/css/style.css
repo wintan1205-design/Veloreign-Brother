@@ -1423,3 +1423,9 @@ html body header.masthead .masthead-isi .masthead-teks .masthead-ornamen {
       4px 4px 0 #262019;
   }
 }
+
+/* Galeri: kotak "Foto menyusul" ikut rasio 4:3 supaya keterangan tidak tertimpa kartu di bawahnya */
+#panel-foto figure .foto-kosong {
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+}
