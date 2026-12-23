@@ -1,13 +1,14 @@
 # =============================================================
 #  SUSUNAN PENGURUS
-#  Susunan masih difinalisasi. Ganti "nama" dengan nama asli dan
+#  Ganti "nama" dengan nama asli dan
 #  isi "foto" dengan alamat foto, misalnya /img/foto/ketua.jpg
 #  (taruh filenya di folder src/img/foto/). Kosongkan foto ("")
 #  kalau belum ada, nanti tampil kotak tempat foto.
 #  Urutan di sini = urutan tampil di website.
 # =============================================================
 
-catatan: Susunan pengurus sedang difinalisasi dan akan diumumkan segera.
+# Kalimat pengantar di bawah judul halaman. Kosongkan ("") kalau tidak perlu.
+catatan: ""
 
 pengurus:
   - jabatan: President
