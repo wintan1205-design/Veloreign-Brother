@@ -1504,3 +1504,4 @@ textarea.kolom-isi { resize: vertical; min-height: 150px; line-height: 1.55; }
 }
 .formulir fieldset.isian { margin-bottom: 20px; }
 .formulir .isian-judul { margin-bottom: 2px; }
+@media (max-width: 600px) { .tombol-kirim { font-size: 15px; letter-spacing: .04em; padding: 10px 14px; white-space: nowrap; } }
