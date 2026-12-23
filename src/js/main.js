@@ -159,4 +159,30 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
     daftar.forEach(function (el) { pengamat.observe(el); });
   }
+  // Formulir Saran, Kritik & Laporan: kolom detail kejadian hanya muncul untuk "Laporan Anggota"
+  document.querySelectorAll("[data-formulir-aspirasi]").forEach(function (form) {
+    var khusus = form.querySelector("[data-khusus-laporan]");
+    var labelPesan = form.querySelector("[data-label-pesan]");
+    var kotakPesan = form.querySelector("[data-formulir-pesan]");
+    var LABEL = { "Saran": "Isi saran", "Kritik": "Isi kritik", "Laporan Anggota": "Kronologi kejadian" };
+    function atur() {
+      var pilih = form.querySelector('input[name="jenis"]:checked');
+      var laporan = !!(pilih && pilih.hasAttribute("data-jenis-laporan"));
+      khusus.hidden = !laporan; khusus.disabled = !laporan;
+      labelPesan.textContent = pilih ? (LABEL[pilih.value] || "Isi pesan") : "Isi pesan";
+    }
+    form.querySelectorAll('input[name="jenis"]').forEach(function (r) { r.addEventListener("change", atur); });
+    atur();
+    function tampilkan(teks) { kotakPesan.textContent = teks; kotakPesan.hidden = false; }
+    form.addEventListener("submit", function (e) {
+      var berkas = form.querySelector('input[type="file"]');
+      if (berkas && !berkas.disabled && berkas.files[0] && berkas.files[0].size > (+berkas.getAttribute("data-batas-mb")) * 1048576) {
+        e.preventDefault(); tampilkan("Ukuran foto bukti terlalu besar. Maksimal " + berkas.getAttribute("data-batas-mb") + " MB."); return;
+      }
+      // Di halaman preview formulir belum tersambung ke Netlify, jadi pengiriman hanya disimulasikan.
+      if (document.documentElement.hasAttribute("data-pratinjau")) {
+        e.preventDefault(); tampilkan("Ini masih tampilan preview. Setelah web online di Netlify, pesan ini akan langsung masuk ke pengurus.");
+      }
+    });
+  });
 })();

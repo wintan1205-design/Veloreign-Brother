@@ -1,0 +1,37 @@
+# =============================================================
+#  HALAMAN SARAN, KRITIK & LAPORAN  (/aspirasi/)
+#  Semua teks di halaman itu diambil dari sini. Ganti teks di
+#  sebelah kanan titik dua (:). Jangan ubah nama di sebelah kiri.
+#
+#  Kiriman formulir TIDAK tampil di website. Setelah web online di
+#  Netlify, kiriman masuk ke menu "Forms" di dashboard Netlify, dan
+#  bisa diteruskan otomatis ke email pengurus (Forms > Form
+#  notifications). Mengganti email tujuan tidak perlu ubah kode.
+# =============================================================
+
+pengantar: >-
+  Melihat anggota kami berkendara ugal-ugalan atau bersikap tidak pantas di jalan?
+  Punya saran atau kritik untuk klub? Sampaikan di sini. Setiap pesan dibaca langsung
+  oleh pengurus, dan identitas pengirim kami jaga kerahasiaannya.
+
+# Tiga kotak penjelasan di bagian atas
+jenis:
+  - nama: Saran
+    isi: Ide dan masukan untuk kegiatan, pelayanan, atau kemajuan Veloreign Brother.
+  - nama: Kritik
+    isi: Hal yang menurut Anda kurang baik dari klub, disampaikan dengan sopan dan membangun.
+  - nama: Laporan Anggota
+    isi: Anggota kami berkendara membahayakan atau berperilaku tidak pantas? Laporkan di sini.
+
+# Alur setelah pesan dikirim (kolom kanan)
+alur:
+  - judul: Diterima
+    isi: Pesan masuk langsung ke pengurus inti, tidak ditampilkan di website.
+  - judul: Ditinjau
+    isi: Pengurus memeriksa isi laporan dan bila perlu meminta klarifikasi dari anggota yang bersangkutan.
+  - judul: Ditindaklanjuti
+    isi: Laporan yang terbukti ditindak sesuai aturan internal klub. Bila Anda mencantumkan kontak, kami bisa menghubungi Anda kembali.
+
+darurat: >-
+  Ada kecelakaan atau keadaan darurat di jalan? Hubungi Polisi 110 atau
+  layanan darurat 112 lebih dulu, baru kirim laporan ke kami.

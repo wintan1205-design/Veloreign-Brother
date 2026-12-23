@@ -1,0 +1,115 @@
+---
+layout: base.njk
+title: Saran, Kritik & Laporan
+permalink: /aspirasi/
+---
+<section class="bagian">
+  <div class="label tengah">Suara Masyarakat &amp; Saudara</div>
+  <h2 class="judul-halaman">Saran &amp; Laporan</h2>
+  <p class="pengantar">{{ aspirasi.pengantar }}</p>
+  <div class="grid-bingkai">
+    {% for j in aspirasi.jenis %}
+    <div class="kotak-bingkai">
+      <div class="label">No. {{ loop.index }}</div>
+      <h3 class="judul-kolom">{{ j.nama }}</h3>
+      <p>{{ j.isi }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bagian">
+  <div class="rubrik-kepala">
+    <span class="label">Formulir Resmi</span>
+    <h2 class="judul-bagian">Kirim Pesan ke Pengurus</h2>
+  </div>
+
+  <div class="aspirasi-tata">
+    <form class="formulir" name="aspirasi" method="POST" action="/aspirasi/terkirim/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" data-formulir-aspirasi>
+      <input type="hidden" name="form-name" value="aspirasi">
+      <p class="formulir-jebakan" aria-hidden="true"><label>Jangan diisi: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <div class="formulir-kepala">
+        <span class="label">Formulir VB/01</span>
+        <span class="label">{{ site.nama }} • {{ site.kota }}</span>
+      </div>
+
+      <fieldset class="isian">
+        <legend class="isian-judul">Jenis pesan <span class="wajib" aria-hidden="true">*</span></legend>
+        <div class="pilihan-jenis">
+          {% for j in aspirasi.jenis %}
+          <label class="pilih"><input type="radio" name="jenis" value="{{ j.nama }}" required{% if loop.last %} data-jenis-laporan{% endif %}><span>{{ j.nama }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <div class="isian-dua">
+        <div class="isian">
+          <label class="isian-judul" for="f-nama">Nama <span class="opsional">(boleh dikosongkan)</span></label>
+          <input class="kolom-isi" id="f-nama" name="nama" type="text" autocomplete="name" placeholder="Anonim">
+        </div>
+        <div class="isian">
+          <label class="isian-judul" for="f-kontak">WhatsApp / email <span class="opsional">(opsional)</span></label>
+          <input class="kolom-isi" id="f-kontak" name="kontak" type="text" autocomplete="email" placeholder="Bila ingin dihubungi balik">
+        </div>
+      </div>
+
+      <fieldset class="khusus-laporan" data-khusus-laporan hidden disabled>
+        <legend class="label">Detail kejadian</legend>
+        <div class="isian-dua">
+          <div class="isian">
+            <label class="isian-judul" for="f-tanggal">Tanggal kejadian <span class="wajib" aria-hidden="true">*</span></label>
+            <input class="kolom-isi" id="f-tanggal" name="tanggal_kejadian" type="date" required>
+          </div>
+          <div class="isian">
+            <label class="isian-judul" for="f-jam">Perkiraan jam <span class="opsional">(opsional)</span></label>
+            <input class="kolom-isi" id="f-jam" name="jam_kejadian" type="time">
+          </div>
+        </div>
+        <div class="isian">
+          <label class="isian-judul" for="f-lokasi">Lokasi kejadian <span class="wajib" aria-hidden="true">*</span></label>
+          <input class="kolom-isi" id="f-lokasi" name="lokasi" type="text" required placeholder="Contoh: Jl. Ahmad Yani dekat simpang Kepri Mall">
+        </div>
+        <div class="isian">
+          <label class="isian-judul" for="f-ciri">Ciri-ciri anggota / motor <span class="opsional">(opsional)</span></label>
+          <input class="kolom-isi" id="f-ciri" name="ciri_ciri" type="text" placeholder="Nama bila tahu, jenis & warna motor, plat nomor, rompi/patch">
+        </div>
+        <div class="isian">
+          <label class="isian-judul" for="f-bukti">Foto bukti <span class="opsional">(opsional, maks. 8 MB)</span></label>
+          <input class="kolom-isi kolom-berkas" id="f-bukti" name="bukti" type="file" accept="image/*" data-batas-mb="8">
+        </div>
+      </fieldset>
+
+      <div class="isian">
+        <label class="isian-judul" for="f-pesan"><span data-label-pesan>Isi pesan</span> <span class="wajib" aria-hidden="true">*</span></label>
+        <textarea class="kolom-isi" id="f-pesan" name="pesan" rows="6" required minlength="10" placeholder="Tulis dengan jelas dan sopan."></textarea>
+      </div>
+
+      <label class="pernyataan">
+        <input type="checkbox" name="pernyataan" value="Setuju" required>
+        <span>Saya menyatakan informasi yang saya kirim benar dan dapat dipertanggungjawabkan.</span>
+      </label>
+
+      <p class="formulir-pesan" data-formulir-pesan role="status" hidden></p>
+
+      <div class="formulir-kaki">
+        <button class="tombol-garis tombol-kirim" type="submit">Kirim ke Pengurus →</button>
+        <p class="keterangan">Kolom bertanda * wajib diisi. Pesan tidak ditampilkan di website.</p>
+      </div>
+    </form>
+
+    <aside class="aspirasi-samping">
+      <h3 class="judul-kolom">Alur Tindak Lanjut</h3>
+      <ol class="alur">
+        {% for a in aspirasi.alur %}
+        <li><span class="alur-no" aria-hidden="true">{{ loop.index }}</span><div><strong>{{ a.judul }}</strong><p>{{ a.isi }}</p></div></li>
+        {% endfor %}
+      </ol>
+      <div class="kotak-darurat">
+        <div class="label">Keadaan Darurat</div>
+        <p>{{ aspirasi.darurat }}</p>
+      </div>
+      <p class="keterangan">Identitas pengirim hanya diketahui pengurus dan tidak pernah dibagikan ke anggota yang dilaporkan.</p>
+    </aside>
+  </div>
+</section>
