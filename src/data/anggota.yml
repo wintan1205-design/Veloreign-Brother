@@ -38,7 +38,7 @@ anggota:
   - nama: Muhammad Afran Almubarak
     jenjang: life
     motor: Xsr Davidson
-    foto: "/img/foto/apran.jpeg"
+    foto: "/img/foto/pran.jpeg"
 
   - nama: Syafrudin Ahmad Syahbudin
     jenjang: life
@@ -65,6 +65,11 @@ anggota:
     motor: Xsr155
     foto: "/img/foto/rendy.jpeg"
 
+  - nama: Pandri Prabowo
+    jenjang: life
+    motor: Xsr155
+    foto: "/img/foto/pandri.jpeg"
+
 #PROSPECT 
   - nama: Fahril Pratama
     jenjang: prospect
@@ -81,10 +86,10 @@ anggota:
     motor: Royal Enfield Meteor 350
     foto: "/img/foto/umar.JPG"
 
-  - nama: Rachmad Yusuf
+  - nama: Rahmad Yusuf
     jenjang: prospect
     motor: Bennelli Evo
-    foto: "/img/foto/ucup.jpeg"
+    foto: "/img/foto/ucup-anjeng.jpg"
 
   - nama: Randi Putra Pratama
     jenjang: prospect
@@ -101,7 +106,37 @@ anggota:
     motor: Motobi 152
     foto: "/img/foto/rido2.jpeg"
 
-  - nama: Nama Anggota
+  - nama: Juan Tambunan
     jenjang: prospect
-    motor: Yamaha Scorpio Custom
-    foto: ""
+    motor: "-"
+    foto: "/img/foto/juan.jpeg"
+
+  - nama: Rifqi Aryanda
+    jenjang: prospect
+    motor: "Xsr Bratcafe"
+    foto: "/img/foto/arya.jpg"
+
+  - nama: Rohman
+    jenjang: prospect
+    motor: "Xsr155"
+    foto: "/img/foto/sopi.jpg"
+
+  - nama: Febrian 
+    jenjang: prospect
+    motor: "Custom"
+    foto: "/img/foto/yan.jpg"
+
+  - nama: Andika Putra 
+    jenjang: prospect
+    motor: "Custom"
+    foto: "/img/foto/andika.jpg"
+
+  - nama: Jamal
+    jenjang: prospect
+    motor: "Xsr155"
+    foto: "/img/foto/mal.jpg"
+
+  - nama: Dani
+    jenjang: prospect
+    motor: "Xsr155"
+    foto: "/img/foto/dani.jpg"
