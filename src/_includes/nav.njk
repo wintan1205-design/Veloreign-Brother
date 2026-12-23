@@ -1,6 +1,14 @@
+{#
+  Menu utama. Item dengan "sub" jadi menu bertingkat:
+  di laptop muncul sebagai daftar turun, di HP tampil menjorok di dalam laci menu.
+#}
 {% set menu = [
-  ["/", "Beranda"], ["/tentang/", "Tentang"], ["/pengurus/", "Pengurus"],
-  ["/anggota/", "Anggota"], ["/kegiatan/", "Kegiatan"], ["/galeri/", "Galeri"], ["/aspirasi/", "Aspirasi"]
+  { url: "/", nama: "Beranda" },
+  { url: "/tentang/", nama: "Tentang" },
+  { nama: "Anggota", sub: [{ url: "/pengurus/", nama: "Pengurus" }, { url: "/anggota/", nama: "Daftar Anggota" }] },
+  { url: "/kegiatan/", nama: "Kegiatan" },
+  { url: "/galeri/", nama: "Galeri" },
+  { url: "/aspirasi/", nama: "Aspirasi" }
 ] %}
 <nav class="nav" aria-label="Menu utama">
   <button class="nav-tombol" type="button" aria-expanded="false" aria-controls="nav-menu">
@@ -8,7 +16,17 @@
   </button>
   <ul class="nav-menu" id="nav-menu">
     {% for m in menu %}
-    <li><a href="{{ m[0] }}"{% if page.url == m[0] %} aria-current="page"{% endif %}>{{ m[1] }}</a></li>
+    {% if m.sub %}
+    {% set aktif = false %}{% for s in m.sub %}{% if page.url == s.url %}{% set aktif = true %}{% endif %}{% endfor %}
+    <li class="nav-induk">
+      <button class="nav-buka-sub{% if aktif %} aktif{% endif %}" type="button" aria-expanded="false" aria-controls="sub-{{ loop.index }}">{{ m.nama }}<span class="nav-panah" aria-hidden="true">▾</span></button>
+      <ul class="nav-sub" id="sub-{{ loop.index }}">
+        {% for s in m.sub %}<li><a href="{{ s.url }}"{% if page.url == s.url %} aria-current="page"{% endif %}>{{ s.nama }}</a></li>{% endfor %}
+      </ul>
+    </li>
+    {% else %}
+    <li><a href="{{ m.url }}"{% if page.url == m.url %} aria-current="page"{% endif %}>{{ m.nama }}</a></li>
+    {% endif %}
     {% endfor %}
   </ul>
 </nav>

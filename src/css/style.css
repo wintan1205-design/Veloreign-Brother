@@ -1505,3 +1505,46 @@ textarea.kolom-isi { resize: vertical; min-height: 150px; line-height: 1.55; }
 .formulir fieldset.isian { margin-bottom: 20px; }
 .formulir .isian-judul { margin-bottom: 2px; }
 @media (max-width: 600px) { .tombol-kirim { font-size: 15px; letter-spacing: .04em; padding: 10px 14px; white-space: nowrap; } }
+
+/* =========================================================
+   MENU BERTINGKAT: Anggota ▸ Pengurus / Daftar Anggota
+   ========================================================= */
+.nav-induk { position: relative; }
+.nav-buka-sub {
+  display: flex; align-items: center; gap: 6px; padding: 14px 2px 12px; margin: 0;
+  background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; color: inherit;
+  font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: .08em; text-transform: uppercase;
+}
+.nav-buka-sub:hover { color: #fff; border-bottom-color: rgba(230, 220, 196, .5); }
+.nav-buka-sub.aktif { border-bottom-color: var(--gading); }
+.nav-panah { font-size: 12px; transition: transform .2s ease; }
+.nav-buka-sub[aria-expanded="true"] .nav-panah { transform: rotate(180deg); }
+.nav-sub {
+  list-style: none; margin: 0; padding: 6px 0; position: absolute; top: 100%; left: 50%; z-index: 20;
+  min-width: 210px; transform: translate(-50%, 6px);
+  background: var(--arang); border: 4px double #6b5f4c; box-shadow: 4px 5px 0 rgba(13, 11, 9, .55);
+  opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+.nav-induk:hover .nav-sub, .nav-induk:focus-within .nav-sub, .nav-induk.buka .nav-sub {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+}
+.nav-sub a { padding: 10px 18px; border-bottom: 0; font-size: 15px; white-space: nowrap; text-align: center; }
+.nav-sub li + li a { border-top: 1px solid rgba(230, 220, 196, .18); }
+.nav-sub a:hover { background: rgba(230, 220, 196, .08); border-bottom: 0; }
+.nav-sub a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
+
+@media (max-width: 860px) {
+  .nav-buka-sub { width: 100%; padding: 13px 0; border-bottom: 1px solid rgba(230, 220, 196, .18); cursor: default; }
+  .nav-buka-sub:hover { border-bottom-color: rgba(230, 220, 196, .18); }
+  .nav-buka-sub.aktif { border-bottom-color: rgba(230, 220, 196, .18); }
+  .nav-panah { display: none; }
+  .nav-sub {
+    position: static; transform: none; opacity: 1; visibility: visible; min-width: 0;
+    padding: 0 0 0 18px; background: none; border: 0; box-shadow: none;
+  }
+  .nav-sub a { text-align: left; font-size: 15px; padding: 11px 0; border-bottom: 1px solid rgba(230, 220, 196, .18); }
+  .nav-sub li + li a { border-top: 0; }
+  .nav-sub a[aria-current="page"] { text-decoration: none; }
+  .nav-sub a::before { content: "– "; opacity: .7; }
+  .nav-sub a[aria-current="page"]::before { content: "▸ "; opacity: 1; }
+}

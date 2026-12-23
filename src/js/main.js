@@ -21,6 +21,15 @@
     });
   }
 
+  // Menu bertingkat (Anggota): buka/tutup dengan klik atau sentuh di laptop/tablet
+  document.querySelectorAll(".nav-buka-sub").forEach(function (b) {
+    var induk = b.parentElement;
+    function setel(buka) { induk.classList.toggle("buka", buka); b.setAttribute("aria-expanded", buka ? "true" : "false"); }
+    b.addEventListener("click", function (e) { e.stopPropagation(); setel(!induk.classList.contains("buka")); });
+    document.addEventListener("click", function (e) { if (!induk.contains(e.target)) setel(false); });
+    induk.addEventListener("keydown", function (e) { if (e.key === "Escape" && induk.classList.contains("buka")) { setel(false); b.focus(); e.stopPropagation(); } });
+  });
+
   // Tanggal hari ini
   document.querySelectorAll("[data-hari-ini]").forEach(function (el) {
     el.textContent = HARI[sekarang.getDay()] + ", " + sekarang.getDate() + " " + BULAN[sekarang.getMonth()] + " " + sekarang.getFullYear();
