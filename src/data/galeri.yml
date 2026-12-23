@@ -50,11 +50,19 @@ foto:
     gambar: "/img/foto/kebersamaan-6.JPG"
   - judul: "Momen Solid Veloreign Brother VII"
     kategori: "gathering"
-    gambar: ""
-  - judul: Touring bersama
+    gambar: "/img/foto/foto-rame.jpg"
+  - judul: Sunmori
     kategori: touring
-    gambar: ""
-  - judul: Kopdar di basecamp
+    gambar: "/img/foto/sunmo.jpg"
+  - judul: Sunmori 2
+    kategori: touring
+    gambar: "/img/foto/sunmo2.jpg"
+  - judul: "Kopdar Di basecamp Veloreign Brother"
+    kategori: "kopdar"
+    gambar: "/img/foto/masalalu.jpg"
+  
+  
+  - judul: Kopdar 
     kategori: kopdar
     gambar: "/img/foto/kebersamaan-3.JPG"
   - judul: "Bakti Sosial Berbagi Sembako & Takjil"
@@ -76,10 +84,11 @@ foto:
   - judul: Acara Sahur On The Road
     kategori: gathering
     gambar: "/img/foto/sotr3.jpg"
-  - judul: Connection Bersama BBMC 1%
+  - judul: Connection Bersama BB 1%
     kategori: connect
     gambar: "/img/foto/sotr2.jpg"
   - judul: Acara Sahur On The Road
     kategori: gathering
     gambar: "/img/foto/sotr4.jpg"
+  
 
