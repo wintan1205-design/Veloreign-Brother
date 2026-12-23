@@ -1,6 +1,6 @@
 {# Pemakaian: {% set src = ... %}{% set label = ... %}{% include "foto.njk" %} #}
 {% if src %}
-<img class="foto" src="{{ src }}" alt="{{ label }}" loading="lazy">
+<img class="foto" src="{{ src | kecil }}" alt="{{ label }}" loading="lazy">
 {% else %}
 <div class="foto foto-kosong" role="img" aria-label="Foto belum tersedia: {{ label }}">
   <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6 L9.5 3.5 H14.5 L16 6"/></g></svg>

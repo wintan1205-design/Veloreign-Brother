@@ -5,7 +5,7 @@
   <figure class="galeri-item{% if f.besar %} besar{% endif %}" data-kelompok="galeri" data-kategori="{{ f.kategori }}">
     {% if f.gambar %}
     <button class="galeri-buka" type="button" data-src="{{ f.gambar }}" data-ket="{{ f.judul }}" aria-label="Lihat foto layar penuh: {{ f.judul }}">
-      <img class="foto" src="{{ f.gambar }}" alt="{{ f.judul }}" loading="lazy">
+      <img class="foto" src="{{ f.gambar | kecil }}" alt="{{ f.judul }}" loading="lazy">
     </button>
     {% else %}
     {% set src = "" %}{% set label = f.judul %}{% include "foto.njk" %}

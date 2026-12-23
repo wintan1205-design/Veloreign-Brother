@@ -13,6 +13,13 @@ basecamp: Masa Lalu Cafe, Batam (Sementara Tutup)
 provinsi: Kepulauan Riau
 nilai_inti: Brotherhood • Commitment • Solidarity
 
+# Alamat web lengkap, contoh: https://veloreignbrother.com
+# Boleh dikosongkan: saat build di Netlify alamatnya terisi otomatis.
+url: ""
+
+# Gambar yang muncul saat link web dibagikan ke WhatsApp/Instagram (1200x630)
+gambar_link: /img/og-image.jpg
+
 # Logo resmi (file ada di src/img/)
 logo: /img/logo.jpg
 

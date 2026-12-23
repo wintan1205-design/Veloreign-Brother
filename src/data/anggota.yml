@@ -70,6 +70,11 @@ anggota:
     motor: Xsr155
     foto: "/img/foto/pandri.jpeg"
 
+  - nama: Akram
+    jenjang: life
+    motor: "-"
+    foto: "/img/foto/akram.jpg"
+
 #PROSPECT 
   - nama: Fahril Pratama
     jenjang: prospect
