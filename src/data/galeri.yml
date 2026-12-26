@@ -28,7 +28,7 @@ foto:
     gambar: /img/foto/kebersamaan.jpg
     besar: true
   - judul: "Veloreign Brother di Batam Auto Week"
-    kategori: "Gathering" # Pilihan resmi: Touring, Kopdar, Baksos, atau Gathering
+    kategori: "gathering" # Pilihan resmi (huruf kecil): touring, kopdar, baksos, atau gathering
     gambar: "/img/foto/Acara-Batam-Auto-Week.jpeg"
   - judul: "Momen Kenaikan Jenjang Prospect"
     kategori: "Gathering"
